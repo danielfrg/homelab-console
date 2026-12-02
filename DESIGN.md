@@ -32,6 +32,8 @@ the choice under the shared `color-scheme` localStorage key, and the `preference
 plugin applies it before first paint. System mode follows the operating system. Keep controls
 labeled and reduced-motion preferences respected. Phone layouts must not widen the page.
 
+Keep mobile fields ≥16px and pinch zoom enabled; see the [shared rules](../design-system/DESIGN.md#mobile-input-focus).
+
 ## Application Patterns
 
 Use an 88px header and begin the content at 128px on desktop, or 110px at 640px
