@@ -1,0 +1,928 @@
+{
+  "updated_at": "2026-10-28T12:00:00Z",
+  "stale": false,
+  "argo_available": false,
+  "metrics_available": false,
+  "apps": [],
+  "workloads": [
+    {
+      "app": "",
+      "kind": "Deployment",
+      "namespace": "default",
+      "name": "frigate",
+      "strategy": "RollingUpdate",
+      "rollout": "complete",
+      "desired": 1,
+      "ready": 1,
+      "updated": 1,
+      "restarted_at": null,
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": [
+        "frigate-abc"
+      ]
+    },
+    {
+      "app": "",
+      "kind": "Deployment",
+      "namespace": "default",
+      "name": "home-assistant",
+      "strategy": "RollingUpdate",
+      "rollout": "complete",
+      "desired": 1,
+      "ready": 1,
+      "updated": 1,
+      "restarted_at": null,
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": [
+        "home-assistant-abc"
+      ]
+    },
+    {
+      "app": "",
+      "kind": "Deployment",
+      "namespace": "default",
+      "name": "plex",
+      "strategy": "RollingUpdate",
+      "rollout": "complete",
+      "desired": 1,
+      "ready": 1,
+      "updated": 1,
+      "restarted_at": null,
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": [
+        "plex-abc"
+      ]
+    },
+    {
+      "app": "",
+      "kind": "Deployment",
+      "namespace": "default",
+      "name": "scaled-down",
+      "strategy": "RollingUpdate",
+      "rollout": "complete",
+      "desired": 0,
+      "ready": 0,
+      "updated": 0,
+      "restarted_at": null,
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": []
+    },
+    {
+      "app": "",
+      "kind": "Deployment",
+      "namespace": "default",
+      "name": "sonarr",
+      "strategy": "RollingUpdate",
+      "rollout": "complete",
+      "desired": 1,
+      "ready": 0,
+      "updated": 1,
+      "restarted_at": null,
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": [
+        "sonarr-abc"
+      ]
+    },
+    {
+      "app": "",
+      "kind": "Deployment",
+      "namespace": "default",
+      "name": "x",
+      "strategy": "Recreate",
+      "rollout": "progressing",
+      "desired": 3,
+      "ready": 3,
+      "updated": 1,
+      "restarted_at": null,
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": [
+        "x-1"
+      ]
+    },
+    {
+      "app": "",
+      "kind": "Deployment",
+      "namespace": "kube-system",
+      "name": "coredns",
+      "strategy": "RollingUpdate",
+      "rollout": "complete",
+      "desired": 1,
+      "ready": 1,
+      "updated": 1,
+      "restarted_at": null,
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": [
+        "coredns-abc"
+      ]
+    },
+    {
+      "app": "",
+      "kind": "Deployment",
+      "namespace": "monitoring",
+      "name": "grafana",
+      "strategy": "RollingUpdate",
+      "rollout": "stuck",
+      "desired": 2,
+      "ready": 1,
+      "updated": 2,
+      "restarted_at": "2026-10-28T09:00:00Z",
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": [
+        "grafana-1a2b-xyz",
+        "grafana-6d4f-abc"
+      ]
+    },
+    {
+      "app": "",
+      "kind": "StatefulSet",
+      "namespace": "monitoring",
+      "name": "prometheus",
+      "strategy": "RollingUpdate",
+      "rollout": "progressing",
+      "desired": 2,
+      "ready": 2,
+      "updated": 1,
+      "restarted_at": "2026-10-27T06:00:00Z",
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": [
+        "prometheus-0",
+        "prometheus-1"
+      ]
+    },
+    {
+      "app": "",
+      "kind": "Deployment",
+      "namespace": "other",
+      "name": "x",
+      "strategy": "RollingUpdate",
+      "rollout": "complete",
+      "desired": 1,
+      "ready": 1,
+      "updated": 1,
+      "restarted_at": null,
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": []
+    },
+    {
+      "app": "",
+      "kind": "StatefulSet",
+      "namespace": "vault",
+      "name": "vault",
+      "strategy": "OnDelete",
+      "rollout": "complete",
+      "desired": 1,
+      "ready": 1,
+      "updated": 1,
+      "restarted_at": null,
+      "restartable": false,
+      "not_restartable_reason": "not part of an Argo CD app",
+      "pods": [
+        "vault-0"
+      ]
+    }
+  ],
+  "pods": [
+    {
+      "namespace": "default",
+      "name": "bare-pod",
+      "app": "",
+      "workload": "",
+      "phase": "",
+      "node": "",
+      "ready": false,
+      "restarts": 0,
+      "started_at": null,
+      "images": [
+        "img:a",
+        "img:b"
+      ],
+      "containers": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "failed-job",
+      "app": "",
+      "workload": "",
+      "phase": "Failed",
+      "node": "node-02",
+      "problem": "Failed",
+      "ready": false,
+      "restarts": 0,
+      "started_at": "2026-10-28T10:00:00Z",
+      "images": [
+        "ghcr.io/example/nothing:1"
+      ],
+      "containers": [
+        "nothing"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "frigate-abc",
+      "app": "",
+      "workload": "frigate",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/frigate:1"
+      ],
+      "containers": [
+        "frigate"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "home-assistant-abc",
+      "app": "",
+      "workload": "home-assistant",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/home-assistant:1"
+      ],
+      "containers": [
+        "home-assistant"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "not-ready",
+      "app": "",
+      "workload": "",
+      "phase": "Running",
+      "node": "node-02",
+      "problem": "NotReady",
+      "ready": false,
+      "restarts": 0,
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/nothing:1"
+      ],
+      "containers": [
+        "nothing"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "not-ready-yet",
+      "app": "",
+      "workload": "",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": false,
+      "restarts": 0,
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/nothing:1"
+      ],
+      "containers": [
+        "nothing"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "oom-old",
+      "app": "",
+      "workload": "",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 2,
+      "last_termination": {
+        "reason": "OOMKilled",
+        "exit_code": 137,
+        "finished_at": "2026-10-27T06:00:00Z"
+      },
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/nothing:1"
+      ],
+      "containers": [
+        "nothing"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "oom-recent",
+      "app": "",
+      "workload": "",
+      "phase": "Running",
+      "node": "node-02",
+      "problem": "OOMKilled",
+      "ready": true,
+      "restarts": 2,
+      "last_termination": {
+        "reason": "OOMKilled",
+        "exit_code": 137,
+        "finished_at": "2026-10-28T10:00:00Z"
+      },
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/nothing:1"
+      ],
+      "containers": [
+        "nothing"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "pending-fresh",
+      "app": "",
+      "workload": "",
+      "phase": "Pending",
+      "node": "",
+      "ready": false,
+      "restarts": 0,
+      "started_at": null,
+      "images": [
+        "ghcr.io/example/nothing:1"
+      ],
+      "containers": [
+        "nothing"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "pending-long",
+      "app": "",
+      "workload": "",
+      "phase": "Pending",
+      "node": "",
+      "problem": "Pending",
+      "ready": false,
+      "restarts": 0,
+      "started_at": null,
+      "images": [
+        "ghcr.io/example/nothing:1"
+      ],
+      "containers": [
+        "nothing"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "plex-abc",
+      "app": "",
+      "workload": "plex",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/plex:1"
+      ],
+      "containers": [
+        "plex"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "pulling",
+      "app": "",
+      "workload": "",
+      "phase": "Pending",
+      "node": "node-02",
+      "waiting": "ImagePullBackOff",
+      "problem": "ImagePullBackOff",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-28T11:59:00Z",
+      "images": [
+        "ghcr.io/example/nothing:1"
+      ],
+      "containers": [
+        "nothing"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "restarted",
+      "app": "",
+      "workload": "",
+      "phase": "Running",
+      "node": "node-02",
+      "waiting": "PodInitializing",
+      "problem": "Restarted",
+      "ready": true,
+      "restarts": 3,
+      "last_termination": {
+        "reason": "Error",
+        "exit_code": 2,
+        "finished_at": "2026-10-28T11:00:00Z"
+      },
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/nothing:1",
+        "ghcr.io/example/sidecar:2"
+      ],
+      "containers": [
+        "nothing",
+        "sidecar"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "sonarr-abc",
+      "app": "",
+      "workload": "sonarr",
+      "phase": "Running",
+      "node": "node-02",
+      "waiting": "CrashLoopBackOff",
+      "problem": "CrashLoopBackOff",
+      "ready": false,
+      "restarts": 7,
+      "last_termination": {
+        "reason": "Error",
+        "exit_code": 1,
+        "finished_at": "2026-10-28T11:59:00Z"
+      },
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/sonarr:1"
+      ],
+      "containers": [
+        "sonarr"
+      ]
+    },
+    {
+      "namespace": "default",
+      "name": "x-1",
+      "app": "",
+      "workload": "x",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-28T11:40:00Z",
+      "images": [
+        "ghcr.io/example/x:1"
+      ],
+      "containers": [
+        "x"
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "coredns-abc",
+      "app": "",
+      "workload": "coredns",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/coredns:1"
+      ],
+      "containers": [
+        "coredns"
+      ]
+    },
+    {
+      "namespace": "kube-system",
+      "name": "proxy-abc",
+      "app": "",
+      "workload": "",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/coredns:1"
+      ],
+      "containers": [
+        "coredns"
+      ]
+    },
+    {
+      "namespace": "monitoring",
+      "name": "grafana-1a2b-xyz",
+      "app": "",
+      "workload": "grafana",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-28T10:30:00Z",
+      "images": [
+        "ghcr.io/example/grafana:1"
+      ],
+      "containers": [
+        "grafana"
+      ]
+    },
+    {
+      "namespace": "monitoring",
+      "name": "grafana-6d4f-abc",
+      "app": "",
+      "workload": "grafana",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-28T11:00:00Z",
+      "images": [
+        "ghcr.io/example/grafana:1"
+      ],
+      "containers": [
+        "grafana"
+      ]
+    },
+    {
+      "namespace": "monitoring",
+      "name": "grafana-skip",
+      "app": "",
+      "workload": "",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-28T11:00:00Z",
+      "images": [
+        "ghcr.io/example/grafana:1"
+      ],
+      "containers": [
+        "grafana"
+      ]
+    },
+    {
+      "namespace": "monitoring",
+      "name": "prometheus-0",
+      "app": "",
+      "workload": "prometheus",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/prometheus:1"
+      ],
+      "containers": [
+        "prometheus"
+      ]
+    },
+    {
+      "namespace": "monitoring",
+      "name": "prometheus-1",
+      "app": "",
+      "workload": "prometheus",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-28T11:50:00Z",
+      "images": [
+        "ghcr.io/example/other-label:1"
+      ],
+      "containers": [
+        "other-label"
+      ]
+    },
+    {
+      "namespace": "vault",
+      "name": "vault-0",
+      "app": "",
+      "workload": "vault",
+      "phase": "Running",
+      "node": "node-02",
+      "ready": true,
+      "restarts": 0,
+      "started_at": "2026-10-26T12:00:00Z",
+      "images": [
+        "ghcr.io/example/vault:1"
+      ],
+      "containers": [
+        "vault"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "node-01",
+      "role": "compute",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": true,
+      "pressure": [],
+      "cpu_percent": null,
+      "memory_percent": null
+    },
+    {
+      "name": "node-02",
+      "role": "compute",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": true,
+      "pressure": [],
+      "cpu_percent": null,
+      "memory_percent": null
+    },
+    {
+      "name": "node-03",
+      "role": "control-plane",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": false,
+      "pressure": [
+        "MemoryPressure",
+        "PIDPressure"
+      ],
+      "cpu_percent": null,
+      "memory_percent": null
+    },
+    {
+      "name": "node-04",
+      "role": "compute",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": true,
+      "pressure": [],
+      "cpu_percent": null,
+      "memory_percent": null
+    },
+    {
+      "name": "node-05",
+      "role": "",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": true,
+      "pressure": [],
+      "cpu_percent": null,
+      "memory_percent": null
+    },
+    {
+      "name": "node-06",
+      "role": "compute",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": true,
+      "pressure": [],
+      "cpu_percent": null,
+      "memory_percent": null
+    }
+  ],
+  "events": [
+    {
+      "namespace": "monitoring",
+      "object": "Pod/grafana-6d4f-abc",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed",
+      "count": 3,
+      "last_seen": "2026-10-28T11:59:30Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container",
+      "count": 12,
+      "last_seen": "2026-10-28T11:59:00Z"
+    },
+    {
+      "namespace": "other",
+      "object": "Deployment/x",
+      "reason": "Elsewhere",
+      "message": "another namespace",
+      "count": 1,
+      "last_seen": "2026-10-28T11:59:00Z"
+    },
+    {
+      "namespace": "monitoring",
+      "object": "ReplicaSet/grafana-6d4f",
+      "reason": "FailedCreate",
+      "message": "quota",
+      "count": 2,
+      "last_seen": "2026-10-28T11:58:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again a",
+      "count": 0,
+      "last_seen": "2026-10-28T11:58:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again b",
+      "count": 1,
+      "last_seen": "2026-10-28T11:57:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again c",
+      "count": 2,
+      "last_seen": "2026-10-28T11:56:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again d",
+      "count": 3,
+      "last_seen": "2026-10-28T11:55:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again e",
+      "count": 4,
+      "last_seen": "2026-10-28T11:54:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again f",
+      "count": 5,
+      "last_seen": "2026-10-28T11:53:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again g",
+      "count": 6,
+      "last_seen": "2026-10-28T11:52:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again h",
+      "count": 7,
+      "last_seen": "2026-10-28T11:51:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again i",
+      "count": 8,
+      "last_seen": "2026-10-28T11:50:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again j",
+      "count": 9,
+      "last_seen": "2026-10-28T11:49:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again k",
+      "count": 10,
+      "last_seen": "2026-10-28T11:48:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again l",
+      "count": 11,
+      "last_seen": "2026-10-28T11:47:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again m",
+      "count": 12,
+      "last_seen": "2026-10-28T11:46:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again n",
+      "count": 13,
+      "last_seen": "2026-10-28T11:45:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again o",
+      "count": 14,
+      "last_seen": "2026-10-28T11:44:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again p",
+      "count": 15,
+      "last_seen": "2026-10-28T11:43:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again q",
+      "count": 16,
+      "last_seen": "2026-10-28T11:42:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again r",
+      "count": 17,
+      "last_seen": "2026-10-28T11:41:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again s",
+      "count": 18,
+      "last_seen": "2026-10-28T11:40:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again t",
+      "count": 19,
+      "last_seen": "2026-10-28T11:39:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again u",
+      "count": 20,
+      "last_seen": "2026-10-28T11:38:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again v",
+      "count": 21,
+      "last_seen": "2026-10-28T11:37:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again w",
+      "count": 22,
+      "last_seen": "2026-10-28T11:36:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again x",
+      "count": 23,
+      "last_seen": "2026-10-28T11:35:00Z"
+    },
+    {
+      "namespace": "default",
+      "object": "Pod/sonarr-abc",
+      "reason": "BackOff",
+      "message": "again y",
+      "count": 24,
+      "last_seen": "2026-10-28T11:34:00Z"
+    },
+    {
+      "namespace": "monitoring",
+      "object": "Deployment/grafana",
+      "reason": "ProgressDeadlineExceeded",
+      "message": "deadline exceeded",
+      "count": 1,
+      "last_seen": "2026-10-28T08:00:00Z"
+    }
+  ]
+}

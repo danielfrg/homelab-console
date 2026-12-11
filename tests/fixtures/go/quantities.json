@@ -1,0 +1,234 @@
+{
+  "": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  " 1": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "+1": {
+    "CPUMilli": 1000,
+    "MemoryBytes": 1
+  },
+  "-1": {
+    "CPUMilli": -1000,
+    "MemoryBytes": -1
+  },
+  ".5": {
+    "CPUMilli": 500,
+    "MemoryBytes": 1
+  },
+  "0": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "0.1Gi": {
+    "CPUMilli": 107374182400,
+    "MemoryBytes": 107374183
+  },
+  "0.5": {
+    "CPUMilli": 500,
+    "MemoryBytes": 1
+  },
+  "0x10": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "1": {
+    "CPUMilli": 1000,
+    "MemoryBytes": 1
+  },
+  "1 ": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "1.2.3": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "1.5": {
+    "CPUMilli": 1500,
+    "MemoryBytes": 2
+  },
+  "1.5Gi": {
+    "CPUMilli": 1610612736000,
+    "MemoryBytes": 1610612736
+  },
+  "1.5e3": {
+    "CPUMilli": 1500000,
+    "MemoryBytes": 1500
+  },
+  "100Pi": {
+    "CPUMilli": 1909526242005090304,
+    "MemoryBytes": 112589990684262400
+  },
+  "100m": {
+    "CPUMilli": 100,
+    "MemoryBytes": 1
+  },
+  "123Mi": {
+    "CPUMilli": 128974848000,
+    "MemoryBytes": 128974848
+  },
+  "128974848": {
+    "CPUMilli": 128974848000,
+    "MemoryBytes": 128974848
+  },
+  "129e6": {
+    "CPUMilli": 129000000000,
+    "MemoryBytes": 129000000
+  },
+  "12e-1": {
+    "CPUMilli": 1200,
+    "MemoryBytes": 2
+  },
+  "1500M": {
+    "CPUMilli": 1500000000000,
+    "MemoryBytes": 1500000000
+  },
+  "1500m": {
+    "CPUMilli": 1500,
+    "MemoryBytes": 2
+  },
+  "1500u": {
+    "CPUMilli": 2,
+    "MemoryBytes": 1
+  },
+  "156340231n": {
+    "CPUMilli": 157,
+    "MemoryBytes": 1
+  },
+  "16Gi": {
+    "CPUMilli": 17179869184000,
+    "MemoryBytes": 17179869184
+  },
+  "1E3": {
+    "CPUMilli": 1000000,
+    "MemoryBytes": 1000
+  },
+  "1Ei": {
+    "CPUMilli": -9223372036854775808,
+    "MemoryBytes": 1152921504606846976
+  },
+  "1G": {
+    "CPUMilli": 1000000000000,
+    "MemoryBytes": 1000000000
+  },
+  "1Gi": {
+    "CPUMilli": 1073741824000,
+    "MemoryBytes": 1073741824
+  },
+  "1KI": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "1Ki": {
+    "CPUMilli": 1024000,
+    "MemoryBytes": 1024
+  },
+  "1Kii": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "1M": {
+    "CPUMilli": 1000000000,
+    "MemoryBytes": 1000000
+  },
+  "1Mi": {
+    "CPUMilli": 1048576000,
+    "MemoryBytes": 1048576
+  },
+  "1T": {
+    "CPUMilli": 1000000000000000,
+    "MemoryBytes": 1000000000000
+  },
+  "1Ti": {
+    "CPUMilli": 1099511627776000,
+    "MemoryBytes": 1099511627776
+  },
+  "1_000": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "1e-3": {
+    "CPUMilli": 1,
+    "MemoryBytes": 1
+  },
+  "1e3": {
+    "CPUMilli": 1000000,
+    "MemoryBytes": 1000
+  },
+  "1k": {
+    "CPUMilli": 1000000,
+    "MemoryBytes": 1000
+  },
+  "1m1": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "1mi": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "1n": {
+    "CPUMilli": 1,
+    "MemoryBytes": 1
+  },
+  "1u": {
+    "CPUMilli": 1,
+    "MemoryBytes": 1
+  },
+  "1x": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  },
+  "2.0005": {
+    "CPUMilli": 2001,
+    "MemoryBytes": 3
+  },
+  "250m": {
+    "CPUMilli": 250,
+    "MemoryBytes": 1
+  },
+  "3123456Ki": {
+    "CPUMilli": 3198418944000,
+    "MemoryBytes": 3198418944
+  },
+  "4": {
+    "CPUMilli": 4000,
+    "MemoryBytes": 4
+  },
+  "5.": {
+    "CPUMilli": 5000,
+    "MemoryBytes": 5
+  },
+  "500m": {
+    "CPUMilli": 500,
+    "MemoryBytes": 1
+  },
+  "7928388Ki": {
+    "CPUMilli": 8118669312000,
+    "MemoryBytes": 8118669312
+  },
+  "8Ei": {
+    "CPUMilli": -1000,
+    "MemoryBytes": 9223372036854775807
+  },
+  "9223372036854775807": {
+    "CPUMilli": -1000,
+    "MemoryBytes": 9223372036854775807
+  },
+  "9223372036854775808": {
+    "CPUMilli": 0,
+    "MemoryBytes": -9223372036854775808
+  },
+  "999999n": {
+    "CPUMilli": 1,
+    "MemoryBytes": 1
+  },
+  "abc": {
+    "CPUMilli": 0,
+    "MemoryBytes": 0
+  }
+}

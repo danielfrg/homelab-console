@@ -1,0 +1,965 @@
+{
+  "Bare": {
+    "updated_at": "2026-10-28T12:00:00Z",
+    "stale": false,
+    "app": {
+      "name": "Bare",
+      "project": "",
+      "namespace": "",
+      "sync": "",
+      "health": "",
+      "operation_phase": "",
+      "operation_message": "",
+      "operation_finished_at": null,
+      "revision": "",
+      "deployed_at": null,
+      "images": [],
+      "source": "chart second@2",
+      "links": [],
+      "workloads": []
+    },
+    "matched_workload": "",
+    "workloads": [],
+    "events": []
+  },
+  "frigate": {
+    "updated_at": "2026-10-28T12:00:00Z",
+    "stale": false,
+    "app": {
+      "name": "home-assistant",
+      "project": "default",
+      "namespace": "default",
+      "sync": "Synced",
+      "health": "Healthy",
+      "operation_phase": "Succeeded",
+      "operation_message": "successfully synced",
+      "operation_finished_at": "2026-10-21T02:32:31Z",
+      "revision": "abc1234def",
+      "deployed_at": "2026-10-21T02:32:31Z",
+      "images": [
+        "ghcr.io/example/home-assistant:1"
+      ],
+      "source": "https://git.example.com/cluster.git manifests/home-assistant",
+      "links": [
+        {
+          "name": "Home Assistant",
+          "url": "https://ha.example.net",
+          "aliases": [
+            "home.example.net"
+          ],
+          "description": "Smart home",
+          "group": "Home",
+          "icon": "home-assistant"
+        }
+      ],
+      "workloads": [
+        "default/frigate",
+        "default/home-assistant"
+      ]
+    },
+    "matched_workload": "frigate",
+    "workloads": [
+      {
+        "app": "home-assistant",
+        "kind": "Deployment",
+        "namespace": "default",
+        "name": "frigate",
+        "strategy": "RollingUpdate",
+        "rollout": "complete",
+        "desired": 1,
+        "ready": 1,
+        "updated": 1,
+        "restarted_at": null,
+        "restartable": true,
+        "pods": [
+          {
+            "namespace": "default",
+            "name": "frigate-abc",
+            "app": "home-assistant",
+            "workload": "frigate",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-26T12:00:00Z",
+            "images": [
+              "ghcr.io/example/frigate:1"
+            ],
+            "containers": [
+              "frigate"
+            ]
+          }
+        ]
+      },
+      {
+        "app": "home-assistant",
+        "kind": "Deployment",
+        "namespace": "default",
+        "name": "home-assistant",
+        "strategy": "RollingUpdate",
+        "rollout": "complete",
+        "desired": 1,
+        "ready": 1,
+        "updated": 1,
+        "restarted_at": null,
+        "restartable": true,
+        "pods": [
+          {
+            "namespace": "default",
+            "name": "home-assistant-abc",
+            "app": "home-assistant",
+            "workload": "home-assistant",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-26T12:00:00Z",
+            "images": [
+              "ghcr.io/example/home-assistant:1"
+            ],
+            "containers": [
+              "home-assistant"
+            ]
+          }
+        ]
+      }
+    ],
+    "events": []
+  },
+  "grafana": {
+    "updated_at": "2026-10-28T12:00:00Z",
+    "stale": false,
+    "app": {
+      "name": "monitoring",
+      "project": "default",
+      "namespace": "monitoring",
+      "sync": "Synced",
+      "health": "Progressing",
+      "operation_phase": "Failed",
+      "operation_message": "one or more objects failed to apply",
+      "operation_finished_at": null,
+      "revision": "abc1234def",
+      "deployed_at": "2026-10-27T08:00:00Z",
+      "images": [
+        "quay.io/prometheus/prometheus:v3",
+        "grafana/grafana:12"
+      ],
+      "source": "chart kube-prometheus-stack@61.2.0",
+      "links": [
+        {
+          "name": "Grafana",
+          "url": "https://grafana.example.net",
+          "aliases": [],
+          "description": "Smart home",
+          "group": "Home",
+          "icon": "home-assistant"
+        }
+      ],
+      "workloads": [
+        "monitoring/grafana",
+        "monitoring/prometheus"
+      ]
+    },
+    "matched_workload": "grafana",
+    "workloads": [
+      {
+        "app": "monitoring",
+        "kind": "Deployment",
+        "namespace": "monitoring",
+        "name": "grafana",
+        "strategy": "RollingUpdate",
+        "rollout": "stuck",
+        "desired": 2,
+        "ready": 1,
+        "updated": 2,
+        "restarted_at": "2026-10-28T09:00:00Z",
+        "restartable": true,
+        "pods": [
+          {
+            "namespace": "monitoring",
+            "name": "grafana-1a2b-xyz",
+            "app": "monitoring",
+            "workload": "grafana",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-28T10:30:00Z",
+            "images": [
+              "ghcr.io/example/grafana:1"
+            ],
+            "containers": [
+              "grafana"
+            ]
+          },
+          {
+            "namespace": "monitoring",
+            "name": "grafana-6d4f-abc",
+            "app": "monitoring",
+            "workload": "grafana",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-28T11:00:00Z",
+            "images": [
+              "ghcr.io/example/grafana:1"
+            ],
+            "containers": [
+              "grafana"
+            ]
+          }
+        ]
+      },
+      {
+        "app": "monitoring",
+        "kind": "StatefulSet",
+        "namespace": "monitoring",
+        "name": "prometheus",
+        "strategy": "RollingUpdate",
+        "rollout": "progressing",
+        "desired": 2,
+        "ready": 2,
+        "updated": 1,
+        "restarted_at": "2026-10-27T06:00:00Z",
+        "restartable": true,
+        "pods": [
+          {
+            "namespace": "monitoring",
+            "name": "prometheus-0",
+            "app": "monitoring",
+            "workload": "prometheus",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-26T12:00:00Z",
+            "images": [
+              "ghcr.io/example/prometheus:1"
+            ],
+            "containers": [
+              "prometheus"
+            ]
+          },
+          {
+            "namespace": "monitoring",
+            "name": "prometheus-1",
+            "app": "monitoring",
+            "workload": "prometheus",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-28T11:50:00Z",
+            "images": [
+              "ghcr.io/example/other-label:1"
+            ],
+            "containers": [
+              "other-label"
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "namespace": "monitoring",
+        "object": "Pod/grafana-6d4f-abc",
+        "reason": "Unhealthy",
+        "message": "Readiness probe failed",
+        "count": 3,
+        "last_seen": "2026-10-28T11:59:30Z"
+      },
+      {
+        "namespace": "monitoring",
+        "object": "ReplicaSet/grafana-6d4f",
+        "reason": "FailedCreate",
+        "message": "quota",
+        "count": 2,
+        "last_seen": "2026-10-28T11:58:00Z"
+      },
+      {
+        "namespace": "monitoring",
+        "object": "Deployment/grafana",
+        "reason": "ProgressDeadlineExceeded",
+        "message": "deadline exceeded",
+        "count": 1,
+        "last_seen": "2026-10-28T08:00:00Z"
+      }
+    ]
+  },
+  "home-assistant": {
+    "updated_at": "2026-10-28T12:00:00Z",
+    "stale": false,
+    "app": {
+      "name": "home-assistant",
+      "project": "default",
+      "namespace": "default",
+      "sync": "Synced",
+      "health": "Healthy",
+      "operation_phase": "Succeeded",
+      "operation_message": "successfully synced",
+      "operation_finished_at": "2026-10-21T02:32:31Z",
+      "revision": "abc1234def",
+      "deployed_at": "2026-10-21T02:32:31Z",
+      "images": [
+        "ghcr.io/example/home-assistant:1"
+      ],
+      "source": "https://git.example.com/cluster.git manifests/home-assistant",
+      "links": [
+        {
+          "name": "Home Assistant",
+          "url": "https://ha.example.net",
+          "aliases": [
+            "home.example.net"
+          ],
+          "description": "Smart home",
+          "group": "Home",
+          "icon": "home-assistant"
+        }
+      ],
+      "workloads": [
+        "default/frigate",
+        "default/home-assistant"
+      ]
+    },
+    "matched_workload": "",
+    "workloads": [
+      {
+        "app": "home-assistant",
+        "kind": "Deployment",
+        "namespace": "default",
+        "name": "frigate",
+        "strategy": "RollingUpdate",
+        "rollout": "complete",
+        "desired": 1,
+        "ready": 1,
+        "updated": 1,
+        "restarted_at": null,
+        "restartable": true,
+        "pods": [
+          {
+            "namespace": "default",
+            "name": "frigate-abc",
+            "app": "home-assistant",
+            "workload": "frigate",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-26T12:00:00Z",
+            "images": [
+              "ghcr.io/example/frigate:1"
+            ],
+            "containers": [
+              "frigate"
+            ]
+          }
+        ]
+      },
+      {
+        "app": "home-assistant",
+        "kind": "Deployment",
+        "namespace": "default",
+        "name": "home-assistant",
+        "strategy": "RollingUpdate",
+        "rollout": "complete",
+        "desired": 1,
+        "ready": 1,
+        "updated": 1,
+        "restarted_at": null,
+        "restartable": true,
+        "pods": [
+          {
+            "namespace": "default",
+            "name": "home-assistant-abc",
+            "app": "home-assistant",
+            "workload": "home-assistant",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-26T12:00:00Z",
+            "images": [
+              "ghcr.io/example/home-assistant:1"
+            ],
+            "containers": [
+              "home-assistant"
+            ]
+          }
+        ]
+      }
+    ],
+    "events": []
+  },
+  "monitoring": {
+    "updated_at": "2026-10-28T12:00:00Z",
+    "stale": false,
+    "app": {
+      "name": "monitoring",
+      "project": "default",
+      "namespace": "monitoring",
+      "sync": "Synced",
+      "health": "Progressing",
+      "operation_phase": "Failed",
+      "operation_message": "one or more objects failed to apply",
+      "operation_finished_at": null,
+      "revision": "abc1234def",
+      "deployed_at": "2026-10-27T08:00:00Z",
+      "images": [
+        "quay.io/prometheus/prometheus:v3",
+        "grafana/grafana:12"
+      ],
+      "source": "chart kube-prometheus-stack@61.2.0",
+      "links": [
+        {
+          "name": "Grafana",
+          "url": "https://grafana.example.net",
+          "aliases": [],
+          "description": "Smart home",
+          "group": "Home",
+          "icon": "home-assistant"
+        }
+      ],
+      "workloads": [
+        "monitoring/grafana",
+        "monitoring/prometheus"
+      ]
+    },
+    "matched_workload": "",
+    "workloads": [
+      {
+        "app": "monitoring",
+        "kind": "Deployment",
+        "namespace": "monitoring",
+        "name": "grafana",
+        "strategy": "RollingUpdate",
+        "rollout": "stuck",
+        "desired": 2,
+        "ready": 1,
+        "updated": 2,
+        "restarted_at": "2026-10-28T09:00:00Z",
+        "restartable": true,
+        "pods": [
+          {
+            "namespace": "monitoring",
+            "name": "grafana-1a2b-xyz",
+            "app": "monitoring",
+            "workload": "grafana",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-28T10:30:00Z",
+            "images": [
+              "ghcr.io/example/grafana:1"
+            ],
+            "containers": [
+              "grafana"
+            ]
+          },
+          {
+            "namespace": "monitoring",
+            "name": "grafana-6d4f-abc",
+            "app": "monitoring",
+            "workload": "grafana",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-28T11:00:00Z",
+            "images": [
+              "ghcr.io/example/grafana:1"
+            ],
+            "containers": [
+              "grafana"
+            ]
+          }
+        ]
+      },
+      {
+        "app": "monitoring",
+        "kind": "StatefulSet",
+        "namespace": "monitoring",
+        "name": "prometheus",
+        "strategy": "RollingUpdate",
+        "rollout": "progressing",
+        "desired": 2,
+        "ready": 2,
+        "updated": 1,
+        "restarted_at": "2026-10-27T06:00:00Z",
+        "restartable": true,
+        "pods": [
+          {
+            "namespace": "monitoring",
+            "name": "prometheus-0",
+            "app": "monitoring",
+            "workload": "prometheus",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-26T12:00:00Z",
+            "images": [
+              "ghcr.io/example/prometheus:1"
+            ],
+            "containers": [
+              "prometheus"
+            ]
+          },
+          {
+            "namespace": "monitoring",
+            "name": "prometheus-1",
+            "app": "monitoring",
+            "workload": "prometheus",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-28T11:50:00Z",
+            "images": [
+              "ghcr.io/example/other-label:1"
+            ],
+            "containers": [
+              "other-label"
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "namespace": "monitoring",
+        "object": "Pod/grafana-6d4f-abc",
+        "reason": "Unhealthy",
+        "message": "Readiness probe failed",
+        "count": 3,
+        "last_seen": "2026-10-28T11:59:30Z"
+      },
+      {
+        "namespace": "monitoring",
+        "object": "ReplicaSet/grafana-6d4f",
+        "reason": "FailedCreate",
+        "message": "quota",
+        "count": 2,
+        "last_seen": "2026-10-28T11:58:00Z"
+      },
+      {
+        "namespace": "monitoring",
+        "object": "Deployment/grafana",
+        "reason": "ProgressDeadlineExceeded",
+        "message": "deadline exceeded",
+        "count": 1,
+        "last_seen": "2026-10-28T08:00:00Z"
+      }
+    ]
+  },
+  "multi": {
+    "updated_at": "2026-10-28T12:00:00Z",
+    "stale": false,
+    "app": {
+      "name": "multi",
+      "project": "default",
+      "namespace": "default",
+      "sync": "Unknown",
+      "health": "Missing",
+      "operation_phase": "",
+      "operation_message": "",
+      "operation_finished_at": null,
+      "revision": "abc1234def",
+      "deployed_at": null,
+      "images": [],
+      "source": "https://git.example.com/apps.git apps/multi",
+      "links": [],
+      "workloads": [
+        "default/x"
+      ]
+    },
+    "matched_workload": "",
+    "workloads": [
+      {
+        "app": "multi",
+        "kind": "Deployment",
+        "namespace": "default",
+        "name": "x",
+        "strategy": "Recreate",
+        "rollout": "progressing",
+        "desired": 3,
+        "ready": 3,
+        "updated": 1,
+        "restarted_at": null,
+        "restartable": true,
+        "pods": [
+          {
+            "namespace": "default",
+            "name": "x-1",
+            "app": "multi",
+            "workload": "x",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-28T11:40:00Z",
+            "images": [
+              "ghcr.io/example/x:1"
+            ],
+            "containers": [
+              "x"
+            ]
+          }
+        ]
+      }
+    ],
+    "events": []
+  },
+  "plex": {
+    "updated_at": "2026-10-28T12:00:00Z",
+    "stale": false,
+    "app": {
+      "name": "plex",
+      "project": "default",
+      "namespace": "default",
+      "sync": "OutOfSync",
+      "health": "Healthy",
+      "operation_phase": "Succeeded",
+      "operation_message": "successfully synced",
+      "operation_finished_at": "2026-10-21T02:32:31Z",
+      "revision": "abc1234def",
+      "deployed_at": "2026-10-21T02:32:31Z",
+      "images": [
+        "ghcr.io/example/plex:1"
+      ],
+      "source": "https://git.example.com/cluster.git manifests/plex",
+      "links": [],
+      "workloads": [
+        "default/plex"
+      ]
+    },
+    "matched_workload": "",
+    "workloads": [
+      {
+        "app": "plex",
+        "kind": "Deployment",
+        "namespace": "default",
+        "name": "plex",
+        "strategy": "RollingUpdate",
+        "rollout": "complete",
+        "desired": 1,
+        "ready": 1,
+        "updated": 1,
+        "restarted_at": null,
+        "restartable": false,
+        "not_restartable_reason": "opted out with homelab-console/restart",
+        "pods": [
+          {
+            "namespace": "default",
+            "name": "plex-abc",
+            "app": "plex",
+            "workload": "plex",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-26T12:00:00Z",
+            "images": [
+              "ghcr.io/example/plex:1"
+            ],
+            "containers": [
+              "plex"
+            ]
+          }
+        ]
+      }
+    ],
+    "events": []
+  },
+  "sonarr": {
+    "updated_at": "2026-10-28T12:00:00Z",
+    "stale": false,
+    "app": {
+      "name": "sonarr",
+      "project": "default",
+      "namespace": "default",
+      "sync": "Synced",
+      "health": "Degraded",
+      "operation_phase": "Succeeded",
+      "operation_message": "successfully synced",
+      "operation_finished_at": "2026-10-21T02:32:31Z",
+      "revision": "abc1234def",
+      "deployed_at": "2026-10-21T02:32:31Z",
+      "images": [
+        "ghcr.io/example/sonarr:1"
+      ],
+      "source": "https://git.example.com/cluster.git manifests/sonarr",
+      "links": [],
+      "workloads": [
+        "default/sonarr"
+      ]
+    },
+    "matched_workload": "",
+    "workloads": [
+      {
+        "app": "sonarr",
+        "kind": "Deployment",
+        "namespace": "default",
+        "name": "sonarr",
+        "strategy": "RollingUpdate",
+        "rollout": "complete",
+        "desired": 1,
+        "ready": 0,
+        "updated": 1,
+        "restarted_at": null,
+        "restartable": true,
+        "pods": [
+          {
+            "namespace": "default",
+            "name": "sonarr-abc",
+            "app": "sonarr",
+            "workload": "sonarr",
+            "phase": "Running",
+            "node": "node-02",
+            "waiting": "CrashLoopBackOff",
+            "problem": "CrashLoopBackOff",
+            "ready": false,
+            "restarts": 7,
+            "last_termination": {
+              "reason": "Error",
+              "exit_code": 1,
+              "finished_at": "2026-10-28T11:59:00Z"
+            },
+            "started_at": "2026-10-26T12:00:00Z",
+            "images": [
+              "ghcr.io/example/sonarr:1"
+            ],
+            "containers": [
+              "sonarr"
+            ]
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "Back-off restarting failed container",
+        "count": 12,
+        "last_seen": "2026-10-28T11:59:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again a",
+        "count": 0,
+        "last_seen": "2026-10-28T11:58:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again b",
+        "count": 1,
+        "last_seen": "2026-10-28T11:57:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again c",
+        "count": 2,
+        "last_seen": "2026-10-28T11:56:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again d",
+        "count": 3,
+        "last_seen": "2026-10-28T11:55:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again e",
+        "count": 4,
+        "last_seen": "2026-10-28T11:54:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again f",
+        "count": 5,
+        "last_seen": "2026-10-28T11:53:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again g",
+        "count": 6,
+        "last_seen": "2026-10-28T11:52:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again h",
+        "count": 7,
+        "last_seen": "2026-10-28T11:51:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again i",
+        "count": 8,
+        "last_seen": "2026-10-28T11:50:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again j",
+        "count": 9,
+        "last_seen": "2026-10-28T11:49:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again k",
+        "count": 10,
+        "last_seen": "2026-10-28T11:48:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again l",
+        "count": 11,
+        "last_seen": "2026-10-28T11:47:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again m",
+        "count": 12,
+        "last_seen": "2026-10-28T11:46:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again n",
+        "count": 13,
+        "last_seen": "2026-10-28T11:45:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again o",
+        "count": 14,
+        "last_seen": "2026-10-28T11:44:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again p",
+        "count": 15,
+        "last_seen": "2026-10-28T11:43:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again q",
+        "count": 16,
+        "last_seen": "2026-10-28T11:42:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again r",
+        "count": 17,
+        "last_seen": "2026-10-28T11:41:00Z"
+      },
+      {
+        "namespace": "default",
+        "object": "Pod/sonarr-abc",
+        "reason": "BackOff",
+        "message": "again s",
+        "count": 18,
+        "last_seen": "2026-10-28T11:40:00Z"
+      }
+    ]
+  },
+  "vault": {
+    "updated_at": "2026-10-28T12:00:00Z",
+    "stale": false,
+    "app": {
+      "name": "vault",
+      "project": "default",
+      "namespace": "default",
+      "sync": "Synced",
+      "health": "Healthy",
+      "operation_phase": "Succeeded",
+      "operation_message": "successfully synced",
+      "operation_finished_at": "2026-10-21T02:32:31Z",
+      "revision": "abc1234def",
+      "deployed_at": "2026-10-21T02:32:31Z",
+      "images": [
+        "ghcr.io/example/vault:1"
+      ],
+      "source": "https://git.example.com/cluster.git manifests/vault",
+      "links": [],
+      "workloads": [
+        "vault/vault"
+      ]
+    },
+    "matched_workload": "",
+    "workloads": [
+      {
+        "app": "vault",
+        "kind": "StatefulSet",
+        "namespace": "vault",
+        "name": "vault",
+        "strategy": "OnDelete",
+        "rollout": "complete",
+        "desired": 1,
+        "ready": 1,
+        "updated": 1,
+        "restarted_at": null,
+        "restartable": false,
+        "not_restartable_reason": "opted out with homelab-console/restart",
+        "pods": [
+          {
+            "namespace": "vault",
+            "name": "vault-0",
+            "app": "vault",
+            "workload": "vault",
+            "phase": "Running",
+            "node": "node-02",
+            "ready": true,
+            "restarts": 0,
+            "started_at": "2026-10-26T12:00:00Z",
+            "images": [
+              "ghcr.io/example/vault:1"
+            ],
+            "containers": [
+              "vault"
+            ]
+          }
+        ]
+      }
+    ],
+    "events": []
+  }
+}

@@ -1,0 +1,2747 @@
+{
+  "Applications": [
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "name": "home-assistant",
+        "namespace": "argocd"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "default"
+        },
+        "project": "default",
+        "source": {
+          "path": "manifests/home-assistant",
+          "repoURL": "https://git.example.com/cluster.git"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Healthy"
+        },
+        "history": [
+          {
+            "deployedAt": "2026-10-21T02:32:31Z",
+            "revision": "abc1234def"
+          }
+        ],
+        "operationState": {
+          "finishedAt": "2026-10-21T02:32:31Z",
+          "message": "successfully synced",
+          "phase": "Succeeded"
+        },
+        "resources": [
+          {
+            "group": "apps",
+            "kind": "Deployment",
+            "name": "frigate",
+            "namespace": "default",
+            "version": "v1"
+          },
+          {
+            "group": "apps",
+            "kind": "Deployment",
+            "name": "home-assistant",
+            "namespace": "default",
+            "version": "v1"
+          },
+          {
+            "group": "gateway.networking.k8s.io",
+            "kind": "HTTPRoute",
+            "name": "home-assistant-http",
+            "namespace": "default",
+            "version": "v1"
+          }
+        ],
+        "summary": {
+          "images": [
+            "ghcr.io/example/home-assistant:1"
+          ]
+        },
+        "sync": {
+          "revision": "abc1234def",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "annotations": {
+          "homelab-console/restart": "false"
+        },
+        "name": "vault",
+        "namespace": "argocd"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "default"
+        },
+        "project": "default",
+        "source": {
+          "path": "manifests/vault",
+          "repoURL": "https://git.example.com/cluster.git"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Healthy"
+        },
+        "history": [
+          {
+            "deployedAt": "2026-10-21T02:32:31Z",
+            "revision": "abc1234def"
+          }
+        ],
+        "operationState": {
+          "finishedAt": "2026-10-21T02:32:31Z",
+          "message": "successfully synced",
+          "phase": "Succeeded"
+        },
+        "resources": [
+          {
+            "group": "apps",
+            "kind": "StatefulSet",
+            "name": "vault",
+            "namespace": "vault",
+            "version": "v1"
+          }
+        ],
+        "summary": {
+          "images": [
+            "ghcr.io/example/vault:1"
+          ]
+        },
+        "sync": {
+          "revision": "abc1234def",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "name": "sonarr",
+        "namespace": "argocd"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "default"
+        },
+        "project": "default",
+        "source": {
+          "path": "manifests/sonarr",
+          "repoURL": "https://git.example.com/cluster.git"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Degraded"
+        },
+        "history": [
+          {
+            "deployedAt": "2026-10-21T02:32:31Z",
+            "revision": "abc1234def"
+          }
+        ],
+        "operationState": {
+          "finishedAt": "2026-10-21T02:32:31Z",
+          "message": "successfully synced",
+          "phase": "Succeeded"
+        },
+        "resources": [
+          {
+            "group": "apps",
+            "kind": "Deployment",
+            "name": "sonarr",
+            "namespace": "default",
+            "version": "v1"
+          }
+        ],
+        "summary": {
+          "images": [
+            "ghcr.io/example/sonarr:1"
+          ]
+        },
+        "sync": {
+          "revision": "abc1234def",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "name": "plex",
+        "namespace": "argocd"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "default"
+        },
+        "project": "default",
+        "source": {
+          "path": "manifests/plex",
+          "repoURL": "https://git.example.com/cluster.git"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Healthy"
+        },
+        "history": [
+          {
+            "deployedAt": "2026-10-21T02:32:31Z",
+            "revision": "abc1234def"
+          }
+        ],
+        "operationState": {
+          "finishedAt": "2026-10-21T02:32:31Z",
+          "message": "successfully synced",
+          "phase": "Succeeded"
+        },
+        "resources": [
+          {
+            "group": "apps",
+            "kind": "Deployment",
+            "name": "plex",
+            "namespace": "default",
+            "version": "v1"
+          }
+        ],
+        "summary": {
+          "images": [
+            "ghcr.io/example/plex:1"
+          ]
+        },
+        "sync": {
+          "revision": "abc1234def",
+          "status": "OutOfSync"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "name": "monitoring",
+        "namespace": "argocd"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "monitoring"
+        },
+        "project": "default",
+        "source": {
+          "chart": "kube-prometheus-stack",
+          "repoURL": "https://charts.example.com",
+          "targetRevision": "61.2.0"
+        }
+      },
+      "status": {
+        "health": {
+          "status": "Progressing"
+        },
+        "history": [
+          {
+            "deployedAt": "2026-09-01T00:00:00Z",
+            "revision": "old111"
+          },
+          {
+            "deployedAt": "2026-10-27T10:00:00+02:00",
+            "revision": ""
+          }
+        ],
+        "operationState": {
+          "finishedAt": "not a time",
+          "message": "one or more objects failed to apply",
+          "phase": "Failed"
+        },
+        "resources": [
+          {
+            "group": "apps",
+            "kind": "StatefulSet",
+            "name": "prometheus",
+            "namespace": "monitoring",
+            "version": "v1"
+          },
+          {
+            "group": "apps",
+            "kind": "Deployment",
+            "name": "grafana",
+            "namespace": "monitoring",
+            "version": "v1"
+          },
+          {
+            "group": "gateway.networking.k8s.io",
+            "kind": "HTTPRoute",
+            "name": "grafana-http",
+            "namespace": "monitoring",
+            "version": "v1"
+          },
+          {
+            "group": "gateway.networking.k8s.io",
+            "kind": "HTTPRoute",
+            "name": "missing-http",
+            "namespace": "monitoring",
+            "version": "v1"
+          },
+          {
+            "group": "apps",
+            "kind": "Service",
+            "name": "grafana",
+            "namespace": "monitoring",
+            "version": "v1"
+          }
+        ],
+        "summary": {
+          "images": [
+            "quay.io/prometheus/prometheus:v3",
+            "grafana/grafana:12"
+          ]
+        },
+        "sync": {
+          "revision": "abc1234def",
+          "status": "Synced"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "name": "multi",
+        "namespace": "argocd"
+      },
+      "spec": {
+        "destination": {
+          "namespace": "default"
+        },
+        "project": "default",
+        "sources": [
+          {
+            "ref": "values",
+            "repoURL": "https://git.example.com/values.git"
+          },
+          {
+            "path": "apps/multi",
+            "repoURL": "https://git.example.com/apps.git"
+          }
+        ]
+      },
+      "status": {
+        "health": {
+          "status": "Missing"
+        },
+        "resources": [
+          {
+            "group": "apps",
+            "kind": "Deployment",
+            "name": "x",
+            "namespace": "default",
+            "version": "v1"
+          }
+        ],
+        "sync": {
+          "revision": "abc1234def",
+          "status": "Unknown"
+        }
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "annotations": {
+          "homelab-console/restart": " FALSE "
+        },
+        "name": "Bare",
+        "namespace": "argocd"
+      },
+      "spec": {
+        "sources": [
+          {
+            "chart": "second",
+            "targetRevision": "2"
+          },
+          {
+            "path": "p",
+            "repoURL": "r"
+          }
+        ]
+      }
+    }
+  ],
+  "Deployments": [
+    {
+      "metadata": {
+        "name": "frigate",
+        "namespace": "default",
+        "generation": 2
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "frigate"
+          }
+        },
+        "template": {
+          "metadata": {},
+          "spec": {
+            "containers": null
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate"
+        }
+      },
+      "status": {
+        "observedGeneration": 2,
+        "replicas": 1,
+        "updatedReplicas": 1,
+        "readyReplicas": 1
+      }
+    },
+    {
+      "metadata": {
+        "name": "home-assistant",
+        "namespace": "default",
+        "generation": 2
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "home-assistant"
+          }
+        },
+        "template": {
+          "metadata": {},
+          "spec": {
+            "containers": null
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate"
+        }
+      },
+      "status": {
+        "observedGeneration": 2,
+        "replicas": 1,
+        "updatedReplicas": 1,
+        "readyReplicas": 1
+      }
+    },
+    {
+      "metadata": {
+        "name": "sonarr",
+        "namespace": "default",
+        "generation": 2
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "sonarr"
+          }
+        },
+        "template": {
+          "metadata": {},
+          "spec": {
+            "containers": null
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate"
+        }
+      },
+      "status": {
+        "observedGeneration": 2,
+        "replicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "metadata": {
+        "name": "plex",
+        "namespace": "default",
+        "generation": 2,
+        "annotations": {
+          "homelab-console/restart": "false"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "plex"
+          }
+        },
+        "template": {
+          "metadata": {},
+          "spec": {
+            "containers": null
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate"
+        }
+      },
+      "status": {
+        "observedGeneration": 2,
+        "replicas": 1,
+        "updatedReplicas": 1,
+        "readyReplicas": 1
+      }
+    },
+    {
+      "metadata": {
+        "name": "coredns",
+        "namespace": "kube-system",
+        "generation": 2
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "coredns"
+          }
+        },
+        "template": {
+          "metadata": {},
+          "spec": {
+            "containers": null
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate"
+        }
+      },
+      "status": {
+        "observedGeneration": 2,
+        "replicas": 1,
+        "updatedReplicas": 1,
+        "readyReplicas": 1
+      }
+    },
+    {
+      "metadata": {
+        "name": "grafana",
+        "namespace": "monitoring",
+        "generation": 2
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchExpressions": [
+            {
+              "key": "app.kubernetes.io/name",
+              "operator": "In",
+              "values": [
+                "grafana",
+                "grafana-canary"
+              ]
+            },
+            {
+              "key": "skip",
+              "operator": "DoesNotExist"
+            }
+          ]
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-10-28T09:00:00Z"
+            }
+          },
+          "spec": {
+            "containers": null
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate"
+        }
+      },
+      "status": {
+        "observedGeneration": 2,
+        "replicas": 2,
+        "updatedReplicas": 2,
+        "readyReplicas": 1,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "lastUpdateTime": null,
+            "lastTransitionTime": null
+          },
+          {
+            "type": "Progressing",
+            "status": "False",
+            "lastUpdateTime": null,
+            "lastTransitionTime": null,
+            "reason": "ProgressDeadlineExceeded"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "x",
+        "namespace": "default",
+        "generation": 3
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "x"
+          }
+        },
+        "template": {
+          "metadata": {},
+          "spec": {
+            "containers": null
+          }
+        },
+        "strategy": {
+          "type": "Recreate"
+        }
+      },
+      "status": {
+        "observedGeneration": 2,
+        "replicas": 3,
+        "updatedReplicas": 1,
+        "readyReplicas": 3
+      }
+    },
+    {
+      "metadata": {
+        "name": "x",
+        "namespace": "other",
+        "generation": 2
+      },
+      "spec": {
+        "selector": null,
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "yesterday"
+            }
+          },
+          "spec": {
+            "containers": null
+          }
+        },
+        "strategy": {}
+      },
+      "status": {
+        "observedGeneration": 2,
+        "replicas": 1,
+        "updatedReplicas": 1,
+        "readyReplicas": 1
+      }
+    },
+    {
+      "metadata": {
+        "name": "scaled-down",
+        "namespace": "default",
+        "generation": 2
+      },
+      "spec": {
+        "replicas": 0,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "scaled-down"
+          }
+        },
+        "template": {
+          "metadata": {},
+          "spec": {
+            "containers": null
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate"
+        }
+      },
+      "status": {
+        "observedGeneration": 2
+      }
+    }
+  ],
+  "StatefulSets": [
+    {
+      "metadata": {
+        "name": "vault",
+        "namespace": "vault",
+        "generation": 1
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "vault"
+          }
+        },
+        "template": {
+          "metadata": {},
+          "spec": {
+            "containers": null
+          }
+        },
+        "serviceName": "",
+        "updateStrategy": {
+          "type": "OnDelete"
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 1,
+        "readyReplicas": 1,
+        "updatedReplicas": 1,
+        "availableReplicas": 0
+      }
+    },
+    {
+      "metadata": {
+        "name": "prometheus",
+        "namespace": "monitoring",
+        "generation": 4
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "prometheus"
+          }
+        },
+        "template": {
+          "metadata": {
+            "annotations": {
+              "kubectl.kubernetes.io/restartedAt": "2026-10-27T06:00:00Z"
+            }
+          },
+          "spec": {
+            "containers": null
+          }
+        },
+        "serviceName": "",
+        "updateStrategy": {}
+      },
+      "status": {
+        "observedGeneration": 4,
+        "replicas": 2,
+        "readyReplicas": 2,
+        "updatedReplicas": 1,
+        "availableReplicas": 0
+      }
+    }
+  ],
+  "Pods": [
+    {
+      "metadata": {
+        "name": "frigate-abc",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "frigate"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "frigate",
+            "image": "ghcr.io/example/frigate:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "frigate",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/frigate:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "home-assistant-abc",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "home-assistant"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "home-assistant",
+            "image": "ghcr.io/example/home-assistant:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "home-assistant",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/home-assistant:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "sonarr-abc",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "sonarr"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "sonarr",
+            "image": "ghcr.io/example/sonarr:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "sonarr",
+            "state": {
+              "waiting": {
+                "reason": "CrashLoopBackOff"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "startedAt": null,
+                "finishedAt": "2026-10-28T11:59:00Z"
+              }
+            },
+            "ready": false,
+            "restartCount": 7,
+            "image": "ghcr.io/example/sonarr:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "plex-abc",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "plex"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "plex",
+            "image": "ghcr.io/example/plex:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "plex",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/plex:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "vault-0",
+        "namespace": "vault",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "vault"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "vault",
+            "image": "ghcr.io/example/vault:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "vault",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/vault:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "coredns-abc",
+        "namespace": "kube-system",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "coredns"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "coredns",
+            "image": "ghcr.io/example/coredns:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "coredns",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/coredns:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "pending-long",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-28T11:54:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "nothing"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nothing",
+            "image": "ghcr.io/example/nothing:1",
+            "resources": {}
+          }
+        ]
+      },
+      "status": {
+        "phase": "Pending"
+      }
+    },
+    {
+      "metadata": {
+        "name": "pending-fresh",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-28T11:59:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "nothing"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nothing",
+            "image": "ghcr.io/example/nothing:1",
+            "resources": {}
+          }
+        ]
+      },
+      "status": {
+        "phase": "Pending"
+      }
+    },
+    {
+      "metadata": {
+        "name": "oom-recent",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "nothing"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nothing",
+            "image": "ghcr.io/example/nothing:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "nothing",
+            "state": {},
+            "lastState": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "OOMKilled",
+                "startedAt": null,
+                "finishedAt": "2026-10-28T10:00:00Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 2,
+            "image": "ghcr.io/example/nothing:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "oom-old",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "nothing"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nothing",
+            "image": "ghcr.io/example/nothing:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "nothing",
+            "state": {},
+            "lastState": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "OOMKilled",
+                "startedAt": null,
+                "finishedAt": "2026-10-27T06:00:00Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 2,
+            "image": "ghcr.io/example/nothing:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "restarted",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "nothing"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nothing",
+            "image": "ghcr.io/example/nothing:1",
+            "resources": {}
+          },
+          {
+            "name": "sidecar",
+            "image": "ghcr.io/example/sidecar:2",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "nothing",
+            "state": {},
+            "lastState": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": null,
+                "finishedAt": "2026-10-28T07:00:00Z"
+              }
+            },
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/nothing:1",
+            "imageID": ""
+          },
+          {
+            "name": "sidecar",
+            "state": {
+              "waiting": {
+                "reason": "PodInitializing"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 2,
+                "reason": "Error",
+                "startedAt": null,
+                "finishedAt": "2026-10-28T11:00:00Z"
+              }
+            },
+            "ready": false,
+            "restartCount": 3,
+            "image": "ghcr.io/example/sidecar:2",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "failed-job",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-28T10:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "frigate"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "name": "nightly",
+            "uid": ""
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nothing",
+            "image": "ghcr.io/example/nothing:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Failed",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-28T10:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-28T10:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "nothing",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/nothing:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "not-ready",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "nothing"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nothing",
+            "image": "ghcr.io/example/nothing:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": null
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-28T11:57:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "nothing",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/nothing:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "not-ready-yet",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "nothing"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nothing",
+            "image": "ghcr.io/example/nothing:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": null
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-28T11:59:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "nothing",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/nothing:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "pulling",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-28T11:59:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "nothing"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nothing",
+            "image": "ghcr.io/example/nothing:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Pending",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-28T11:59:00Z"
+          }
+        ],
+        "startTime": "2026-10-28T11:59:00Z",
+        "containerStatuses": [
+          {
+            "name": "nothing",
+            "state": {
+              "waiting": {
+                "reason": "ImagePullBackOff"
+              }
+            },
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/nothing:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "grafana-6d4f-abc",
+        "namespace": "monitoring",
+        "creationTimestamp": "2026-10-28T11:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "grafana",
+          "pod-template-hash": "6d4f"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "grafana-6d4f",
+            "uid": ""
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "grafana",
+            "image": "ghcr.io/example/grafana:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-28T11:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-28T11:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "grafana",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/grafana:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "grafana-1a2b-xyz",
+        "namespace": "monitoring",
+        "creationTimestamp": "2026-10-28T10:30:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "grafana"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "grafana",
+            "image": "ghcr.io/example/grafana:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-28T10:30:00Z"
+          }
+        ],
+        "startTime": "2026-10-28T10:30:00Z",
+        "containerStatuses": [
+          {
+            "name": "grafana",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/grafana:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "grafana-skip",
+        "namespace": "monitoring",
+        "creationTimestamp": "2026-10-28T11:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "grafana",
+          "skip": "yes"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "grafana",
+            "image": "ghcr.io/example/grafana:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-28T11:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-28T11:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "grafana",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/grafana:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "prometheus-0",
+        "namespace": "monitoring",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "prometheus"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "name": "prometheus",
+            "uid": ""
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "prometheus",
+            "image": "ghcr.io/example/prometheus:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "prometheus",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/prometheus:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "prometheus-1",
+        "namespace": "monitoring",
+        "creationTimestamp": "2026-10-28T11:50:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "other-label"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "name": "prometheus",
+            "uid": ""
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "other-label",
+            "image": "ghcr.io/example/other-label:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-28T11:50:00Z"
+          }
+        ],
+        "startTime": "2026-10-28T11:50:00Z",
+        "containerStatuses": [
+          {
+            "name": "other-label",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/other-label:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "proxy-abc",
+        "namespace": "kube-system",
+        "creationTimestamp": "2026-10-26T12:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "coredns"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "DaemonSet",
+            "name": "proxy",
+            "uid": ""
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "coredns",
+            "image": "ghcr.io/example/coredns:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-26T12:00:00Z"
+          }
+        ],
+        "startTime": "2026-10-26T12:00:00Z",
+        "containerStatuses": [
+          {
+            "name": "coredns",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/coredns:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "x-1",
+        "namespace": "default",
+        "creationTimestamp": "2026-10-28T11:40:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "x"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "x",
+            "image": "ghcr.io/example/x:1",
+            "resources": {}
+          }
+        ],
+        "nodeName": "node-02"
+      },
+      "status": {
+        "phase": "Running",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-10-28T11:40:00Z"
+          }
+        ],
+        "startTime": "2026-10-28T11:40:00Z",
+        "containerStatuses": [
+          {
+            "name": "x",
+            "state": {},
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "ghcr.io/example/x:1",
+            "imageID": ""
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "bare-pod",
+        "namespace": "default"
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "a",
+            "image": "img:a",
+            "resources": {}
+          },
+          {
+            "name": "b",
+            "image": "img:b",
+            "resources": {}
+          }
+        ]
+      },
+      "status": {}
+    }
+  ],
+  "Nodes": [
+    {
+      "metadata": {
+        "name": "node-01",
+        "labels": {
+          "homelab.example.net/role": "compute"
+        }
+      },
+      "spec": {},
+      "status": {
+        "allocatable": {
+          "cpu": "4",
+          "memory": "16Gi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastHeartbeatTime": null,
+            "lastTransitionTime": null
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 0
+          }
+        },
+        "nodeInfo": {
+          "machineID": "",
+          "systemUUID": "",
+          "bootID": "",
+          "kernelVersion": "6.18.2-arch2-1",
+          "osImage": "",
+          "containerRuntimeVersion": "",
+          "kubeletVersion": "v1.34.3+k3s1",
+          "kubeProxyVersion": "",
+          "operatingSystem": "",
+          "architecture": ""
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "node-02",
+        "labels": {
+          "homelab.example.net/role": "compute"
+        }
+      },
+      "spec": {},
+      "status": {
+        "allocatable": {
+          "cpu": "4",
+          "memory": "16Gi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastHeartbeatTime": null,
+            "lastTransitionTime": null
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 0
+          }
+        },
+        "nodeInfo": {
+          "machineID": "",
+          "systemUUID": "",
+          "bootID": "",
+          "kernelVersion": "6.18.2-arch2-1",
+          "osImage": "",
+          "containerRuntimeVersion": "",
+          "kubeletVersion": "v1.34.3+k3s1",
+          "kubeProxyVersion": "",
+          "operatingSystem": "",
+          "architecture": ""
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "node-03",
+        "labels": {
+          "node-role.kubernetes.io/control-plane": "true"
+        }
+      },
+      "spec": {},
+      "status": {
+        "allocatable": {
+          "cpu": "3800m",
+          "memory": "7928388Ki"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastHeartbeatTime": null,
+            "lastTransitionTime": null
+          },
+          {
+            "type": "MemoryPressure",
+            "status": "True",
+            "lastHeartbeatTime": null,
+            "lastTransitionTime": null
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "lastHeartbeatTime": null,
+            "lastTransitionTime": null
+          },
+          {
+            "type": "PIDPressure",
+            "status": "True",
+            "lastHeartbeatTime": null,
+            "lastTransitionTime": null
+          },
+          {
+            "type": "NetworkUnavailable",
+            "status": "True",
+            "lastHeartbeatTime": null,
+            "lastTransitionTime": null
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 0
+          }
+        },
+        "nodeInfo": {
+          "machineID": "",
+          "systemUUID": "",
+          "bootID": "",
+          "kernelVersion": "6.18.2-arch2-1",
+          "osImage": "",
+          "containerRuntimeVersion": "",
+          "kubeletVersion": "v1.34.3+k3s1",
+          "kubeProxyVersion": "",
+          "operatingSystem": "",
+          "architecture": ""
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "node-04",
+        "labels": {
+          "homelab.example.net/role": "compute",
+          "node-role.kubernetes.io/control-plane": ""
+        }
+      },
+      "spec": {},
+      "status": {
+        "allocatable": {
+          "cpu": "4",
+          "memory": "16Gi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastHeartbeatTime": null,
+            "lastTransitionTime": null
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 0
+          }
+        },
+        "nodeInfo": {
+          "machineID": "",
+          "systemUUID": "",
+          "bootID": "",
+          "kernelVersion": "6.18.2-arch2-1",
+          "osImage": "",
+          "containerRuntimeVersion": "",
+          "kubeletVersion": "v1.34.3+k3s1",
+          "kubeProxyVersion": "",
+          "operatingSystem": "",
+          "architecture": ""
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "node-05"
+      },
+      "spec": {},
+      "status": {
+        "allocatable": {
+          "cpu": "4",
+          "memory": "16Gi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastHeartbeatTime": null,
+            "lastTransitionTime": null
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 0
+          }
+        },
+        "nodeInfo": {
+          "machineID": "",
+          "systemUUID": "",
+          "bootID": "",
+          "kernelVersion": "6.18.2-arch2-1",
+          "osImage": "",
+          "containerRuntimeVersion": "",
+          "kubeletVersion": "v1.34.3+k3s1",
+          "kubeProxyVersion": "",
+          "operatingSystem": "",
+          "architecture": ""
+        }
+      }
+    },
+    {
+      "metadata": {
+        "name": "node-06",
+        "labels": {
+          "homelab.example.net/role": "compute"
+        }
+      },
+      "spec": {},
+      "status": {
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastHeartbeatTime": null,
+            "lastTransitionTime": null
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 0
+          }
+        },
+        "nodeInfo": {
+          "machineID": "",
+          "systemUUID": "",
+          "bootID": "",
+          "kernelVersion": "6.18.2-arch2-1",
+          "osImage": "",
+          "containerRuntimeVersion": "",
+          "kubeletVersion": "v1.34.3+k3s1",
+          "kubeProxyVersion": "",
+          "operatingSystem": "",
+          "architecture": ""
+        }
+      }
+    }
+  ],
+  "Events": [
+    {
+      "metadata": {
+        "name": "sonarr-abc.1",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:59:00Z",
+      "count": 12,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "grafana.1",
+        "namespace": "monitoring",
+        "creationTimestamp": "2026-10-28T08:00:00Z"
+      },
+      "involvedObject": {
+        "kind": "Deployment",
+        "namespace": "monitoring",
+        "name": "grafana"
+      },
+      "reason": "ProgressDeadlineExceeded",
+      "message": "deadline exceeded",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": null,
+      "count": 1,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "grafana-pod.1",
+        "namespace": "monitoring"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "monitoring",
+        "name": "grafana-6d4f-abc"
+      },
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": null,
+      "count": 3,
+      "type": "Warning",
+      "eventTime": "2026-10-28T11:59:30.000000Z",
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "rs.1",
+        "namespace": "monitoring"
+      },
+      "involvedObject": {
+        "kind": "ReplicaSet",
+        "namespace": "monitoring",
+        "name": "grafana-6d4f"
+      },
+      "reason": "FailedCreate",
+      "message": "quota",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:58:00Z",
+      "count": 2,
+      "type": "Warning",
+      "eventTime": "2026-10-28T11:00:00.000000Z",
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "x.1",
+        "namespace": "other"
+      },
+      "involvedObject": {
+        "kind": "Deployment",
+        "namespace": "other",
+        "name": "x"
+      },
+      "reason": "Elsewhere",
+      "message": "another namespace",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:59:00Z",
+      "count": 1,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "normal.1",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "frigate-abc"
+      },
+      "reason": "Pulled",
+      "message": "pulled",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": null,
+      "count": 1,
+      "type": "Normal",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.a",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again a",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:58:00Z",
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.b",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again b",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:57:00Z",
+      "count": 1,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.c",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again c",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:56:00Z",
+      "count": 2,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.d",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again d",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:55:00Z",
+      "count": 3,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.e",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again e",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:54:00Z",
+      "count": 4,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.f",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again f",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:53:00Z",
+      "count": 5,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.g",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again g",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:52:00Z",
+      "count": 6,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.h",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again h",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:51:00Z",
+      "count": 7,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.i",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again i",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:50:00Z",
+      "count": 8,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.j",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again j",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:49:00Z",
+      "count": 9,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.k",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again k",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:48:00Z",
+      "count": 10,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.l",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again l",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:47:00Z",
+      "count": 11,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.m",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again m",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:46:00Z",
+      "count": 12,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.n",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again n",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:45:00Z",
+      "count": 13,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.o",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again o",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:44:00Z",
+      "count": 14,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.p",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again p",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:43:00Z",
+      "count": 15,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.q",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again q",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:42:00Z",
+      "count": 16,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.r",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again r",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:41:00Z",
+      "count": 17,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.s",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again s",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:40:00Z",
+      "count": 18,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.t",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again t",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:39:00Z",
+      "count": 19,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.u",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again u",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:38:00Z",
+      "count": 20,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.v",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again v",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:37:00Z",
+      "count": 21,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.w",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again w",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:36:00Z",
+      "count": 22,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.x",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again x",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:35:00Z",
+      "count": 23,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    },
+    {
+      "metadata": {
+        "name": "many.y",
+        "namespace": "default"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "default",
+        "name": "sonarr-abc"
+      },
+      "reason": "BackOff",
+      "message": "again y",
+      "source": {},
+      "firstTimestamp": null,
+      "lastTimestamp": "2026-10-28T11:34:00Z",
+      "count": 24,
+      "type": "Warning",
+      "eventTime": null,
+      "reportingComponent": "",
+      "reportingInstance": ""
+    }
+  ],
+  "NodeUsage": {
+    "node-01": {
+      "CPUMilli": 500,
+      "MemoryBytes": 4294967296
+    },
+    "node-02": {
+      "CPUMilli": 1000,
+      "MemoryBytes": 8589934592
+    },
+    "node-03": {
+      "CPUMilli": 157,
+      "MemoryBytes": 3198418944
+    },
+    "node-04": {
+      "CPUMilli": 250,
+      "MemoryBytes": 1500000000
+    },
+    "node-06": {
+      "CPUMilli": 10,
+      "MemoryBytes": 10
+    }
+  },
+  "Links": [
+    {
+      "id": "default/home-assistant-http",
+      "name": "Home Assistant",
+      "url": "https://ha.example.net",
+      "aliases": [
+        "home.example.net"
+      ],
+      "description": "Smart home",
+      "group": "Home",
+      "icon": "home-assistant"
+    },
+    {
+      "id": "monitoring/grafana-http",
+      "name": "Grafana",
+      "url": "https://grafana.example.net",
+      "aliases": null,
+      "description": "Smart home",
+      "group": "Home",
+      "icon": "home-assistant"
+    }
+  ],
+  "ArgoErr": null,
+  "MetricsErr": null
+}

@@ -1,0 +1,268 @@
+[
+  {
+    "name": "",
+    "method": "GET",
+    "path": "/healthz",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-store",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "response_body": "ok\n"
+  },
+  {
+    "name": "",
+    "method": "GET",
+    "path": "/readyz",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-store",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "response_body": "ok\n"
+  },
+  {
+    "name": "",
+    "method": "GET",
+    "path": "/api/config",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 200,
+    "response_headers": {
+      "content-type": "application/json"
+    },
+    "response_body": "{\"restart_enabled\":true}\n"
+  },
+  {
+    "name": "",
+    "method": "GET",
+    "path": "/api/overview",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 503,
+    "response_headers": {
+      "content-type": "application/problem+json"
+    },
+    "response_body": "{\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"Cluster data is temporarily unavailable\"}\n"
+  },
+  {
+    "name": "",
+    "method": "GET",
+    "path": "/api/links",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 503,
+    "response_headers": {
+      "content-type": "application/problem+json"
+    },
+    "response_body": "{\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"App discovery is temporarily unavailable\"}\n"
+  },
+  {
+    "name": "",
+    "method": "GET",
+    "path": "/api/apps",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 503,
+    "response_headers": {
+      "content-type": "application/problem+json"
+    },
+    "response_body": "{\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"Cluster data is temporarily unavailable\"}\n"
+  },
+  {
+    "name": "",
+    "method": "GET",
+    "path": "/api/apps/frigate",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 503,
+    "response_headers": {
+      "content-type": "application/problem+json"
+    },
+    "response_body": "{\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"Cluster data is temporarily unavailable\"}\n"
+  },
+  {
+    "name": "",
+    "method": "GET",
+    "path": "/api/pods",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 503,
+    "response_headers": {
+      "content-type": "application/problem+json"
+    },
+    "response_body": "{\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"Cluster data is temporarily unavailable\"}\n"
+  },
+  {
+    "name": "",
+    "method": "GET",
+    "path": "/api/logs?workload=frigate",
+    "host": "localhost:8080",
+    "headers": {},
+    "body": "",
+    "status": 503,
+    "response_headers": {
+      "content-type": "application/problem+json"
+    },
+    "response_body": "{\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"Cluster data is temporarily unavailable\"}\n"
+  },
+  {
+    "name": "",
+    "method": "POST",
+    "path": "/api/restart",
+    "host": "localhost:8080",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"workload\":\"frigate\"}",
+    "status": 503,
+    "response_headers": {
+      "content-type": "application/problem+json"
+    },
+    "response_body": "{\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\"Cluster data is temporarily unavailable\"}\n"
+  },
+  {
+    "name": "",
+    "method": "GET",
+    "path": "/api/logs?workload=frigate",
+    "host": "apps.example.net",
+    "headers": {},
+    "body": "",
+    "status": 403,
+    "response_headers": {
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "response_body": "Host is not allowed\n"
+  },
+  {
+    "name": "tools/call",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"tools/call\",\"params\":{\"arguments\":{},\"name\":\"get_overview\"}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cluster data unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "tools/call",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"tools/call\",\"params\":{\"arguments\":{},\"name\":\"list_apps\"}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cluster data unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "tools/call",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"tools/call\",\"params\":{\"arguments\":{},\"name\":\"list_pods\"}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cluster data unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "tools/call",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"tools/call\",\"params\":{\"arguments\":{\"name\":\"frigate\"},\"name\":\"get_app\"}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cluster data unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "tools/call",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"tools/call\",\"params\":{\"arguments\":{\"workload\":\"frigate\"},\"name\":\"get_logs\"}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cluster data unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "tools/call",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "localhost:8080",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"id\":1,\"jsonrpc\":\"2.0\",\"method\":\"tools/call\",\"params\":{\"arguments\":{\"workload\":\"frigate\"},\"name\":\"restart\"}}",
+    "status": 200,
+    "response_headers": {
+      "cache-control": "no-cache, no-transform",
+      "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Cluster data unavailable; try again\"}],\"isError\":true}}"
+  },
+  {
+    "name": "policy",
+    "method": "POST",
+    "path": "/mcp",
+    "host": "apps.example.net",
+    "headers": {
+      "Accept": "application/json, text/event-stream",
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}",
+    "status": 403,
+    "response_headers": {
+      "cache-control": "no-store",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "response_body": "MCP host is not allowed\n"
+  }
+]
