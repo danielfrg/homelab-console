@@ -123,3 +123,118 @@ pub fn first_difference(actual: &Value, expected: &Value, path: &str) -> Option<
         (actual, expected) => Some(format!("{path} is {actual}, expected {expected}")),
     }
 }
+
+// A cluster that holds the recorded state, for the console to run over.
+
+use std::sync::{Arc, Mutex};
+
+use app::cluster::{Cluster, Console, Inventory, LogError, LogOptions, Operation, Reader, Reading, Workload};
+use app::links::{Catalog, Link, Loading, Source};
+
+#[derive(Default)]
+pub struct FakeCluster {
+    pub raw: Mutex<Raw>,
+    /// Reading the cluster fails.
+    pub down: Mutex<bool>,
+    pub reads: Mutex<usize>,
+    /// Every restart the cluster was asked for, as `Kind namespace/name stamp`.
+    pub restarts: Mutex<Vec<String>>,
+    /// Every restart recorded as an event, as `namespace/name: message`.
+    pub events: Mutex<Vec<String>>,
+    /// Every log request, as `namespace/pod` and its options.
+    pub log_requests: Mutex<Vec<(String, LogOptions)>>,
+    /// What the logs answer instead of the default text.
+    pub log_answer: Mutex<Option<Result<Vec<u8>, LogError>>>,
+    /// A workload, as `namespace/name`, whose restart the cluster refuses.
+    pub refuse_restart_of: Mutex<Option<String>>,
+}
+
+impl FakeCluster {
+    pub fn with(raw: Raw) -> Arc<Self> {
+        Arc::new(Self {
+            raw: Mutex::new(raw),
+            ..Self::default()
+        })
+    }
+}
+
+impl Reader for FakeCluster {
+    fn read(&self) -> Reading<'_> {
+        Box::pin(async {
+            *self.reads.lock().unwrap() += 1;
+            if *self.down.lock().unwrap() {
+                return Err("secret detail".to_owned());
+            }
+            Ok(self.raw.lock().unwrap().clone())
+        })
+    }
+}
+
+impl Cluster for FakeCluster {
+    fn logs<'a>(
+        &'a self,
+        namespace: &'a str,
+        pod: &'a str,
+        options: LogOptions,
+    ) -> Operation<'a, Result<Vec<u8>, LogError>> {
+        Box::pin(async move {
+            self.log_requests
+                .lock()
+                .unwrap()
+                .push((format!("{namespace}/{pod}"), options.clone()));
+            if let Some(answer) = self.log_answer.lock().unwrap().clone() {
+                return answer.map(|mut body| {
+                    body.truncate(options.limit);
+                    body
+                });
+            }
+            let previous = if options.previous { " previous" } else { "" };
+            let lines = "line\n".repeat(usize::try_from(options.tail_lines).unwrap());
+
+            Ok(format!("{namespace}/{pod} {}{previous}\n{lines}", options.container).into_bytes())
+        })
+    }
+
+    fn restart<'a>(&'a self, workload: &'a Workload, stamp: &'a str) -> Operation<'a, Result<(), String>> {
+        Box::pin(async move {
+            let key = format!("{}/{}", workload.namespace, workload.name);
+            if self.refuse_restart_of.lock().unwrap().as_deref() == Some(&key) {
+                return Err("forbidden: rbac secret detail".to_owned());
+            }
+            self.restarts
+                .lock()
+                .unwrap()
+                .push(format!("{} {key} {stamp}", workload.kind));
+            Ok(())
+        })
+    }
+
+    fn record_restart<'a>(&'a self, workload: &'a Workload, message: &'a str, _at: Timestamp) -> Operation<'a, ()> {
+        Box::pin(async move {
+            self.events
+                .lock()
+                .unwrap()
+                .push(format!("{}/{}: {message}", workload.namespace, workload.name));
+        })
+    }
+}
+
+/// The real console over a fake cluster, with the clock at the recorded moment.
+pub fn console(cluster: &Arc<FakeCluster>, restart_enabled: bool) -> Console {
+    let inventory = Inventory::new(cluster.clone() as Arc<dyn Reader>, None).with_clock(now);
+
+    Console::new(inventory, cluster.clone() as Arc<dyn Cluster>, restart_enabled).with_clock(now)
+}
+
+struct RecordedLinks;
+
+impl Source for RecordedLinks {
+    fn list(&self) -> Loading<'_> {
+        Box::pin(async { Ok(serde_json::from_value::<Vec<Link>>(fixture("links.json")).unwrap()) })
+    }
+}
+
+/// The links the Go app found in the recorded routes.
+pub fn catalog() -> Catalog {
+    Catalog::new(Arc::new(RecordedLinks))
+}

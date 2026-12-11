@@ -998,6 +998,7 @@ name = "homelab-console"
 version = "0.1.0"
 dependencies = [
  "futures-util",
+ "http",
  "k8s-openapi",
  "kube",
  "laravel-rust",
