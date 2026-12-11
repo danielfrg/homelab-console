@@ -31,4 +31,4 @@ debug = "line-tables-only"
 debug = false
 
 [dev-dependencies]
-tokio = { version = "1", features = ["rt", "test-util"] }
+tokio = { version = "1", features = ["io-util", "net", "rt", "test-util"] }
