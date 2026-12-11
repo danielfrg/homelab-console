@@ -7,10 +7,10 @@
   } from "@ui-sdk/svelte/segmented-control";
   import { Preferences } from "@ui-sdk/svelte/preferences";
   import { colorScheme } from "$lib/color-scheme";
-  import { ThemeToggle } from "./design-system/custom/theme-toggle";
-  import AppDetail from "$lib/components/AppDetail.svelte";
-  import AppsList from "$lib/components/AppsList.svelte";
-  import PodsTable from "$lib/components/PodsTable.svelte";
+  import { ThemeToggle } from "../design-system/custom/theme-toggle";
+  import AppDetail from "./AppDetail.svelte";
+  import AppsList from "./AppsList.svelte";
+  import PodsTable from "./PodsTable.svelte";
 
   type Route = { view: "apps" | "pods" } | { view: "app"; name: string };
 

@@ -11,7 +11,7 @@
     TableHeader,
     TableRow,
     type TableSort,
-  } from "../../design-system/custom/table";
+  } from "../design-system/custom/table";
   import StatusChip from "./StatusChip.svelte";
 
   let {
