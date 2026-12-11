@@ -1,0 +1,208 @@
+{
+  "items": [
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {
+          "homelab-launcher/description": "Shared files",
+          "homelab-launcher/group": "Tools",
+          "homelab-launcher/icon": "mdi-folder",
+          "homelab-launcher/name": "File Browser",
+          "unrelated.example.test/secret": "never expose this"
+        },
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "files-http",
+        "namespace": "apps"
+      },
+      "spec": {
+        "hostnames": [
+          "*.example.test",
+          "files.example.test",
+          "files.other.test",
+          "files.example.test"
+        ]
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {},
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "calendar-http",
+        "namespace": "apps"
+      },
+      "spec": {
+        "hostnames": ["calendar.example.org"]
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {},
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "launcher-http",
+        "namespace": "apps"
+      },
+      "spec": {
+        "hostnames": ["launcher.example.test"]
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {
+          "homelab-launcher/enabled": " FaLsE "
+        },
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "hidden-http",
+        "namespace": "apps"
+      },
+      "spec": {
+        "hostnames": ["hidden.example.test"]
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {},
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "invalid-http",
+        "namespace": "apps"
+      },
+      "spec": {
+        "hostnames": [
+          "",
+          "*.example.test",
+          "https://invalid.example.test",
+          "bad_host.example.test",
+          "-invalid.example.test"
+        ]
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {},
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "hostless-http",
+        "namespace": "apps"
+      },
+      "spec": {
+        "hostnames": []
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {
+          "homelab-console/enabled": "true",
+          "homelab-console/group": "   ",
+          "homelab-console/name": "  New Name ",
+          "homelab-launcher/enabled": "false",
+          "homelab-launcher/group": "Legacy",
+          "homelab-launcher/name": "Old Name"
+        },
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "both-http",
+        "namespace": "other"
+      },
+      "spec": {
+        "hostnames": ["both.example.test"]
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {
+          "homelab-console/description": "  kept as is  "
+        },
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "my_multi-word--route-http",
+        "namespace": "other"
+      },
+      "spec": {
+        "hostnames": [
+          "UPPER.example.test",
+          "ok.example.test",
+          "a..b",
+          "1.2.3.4",
+          "x-.example.test",
+          "ünï.example.test"
+        ]
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {
+          "homelab-console/name": "calendar"
+        },
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "calendar-http",
+        "namespace": "zeta"
+      },
+      "spec": {
+        "hostnames": ["calendar2.example.org"]
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {},
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "-http",
+        "namespace": "alpha"
+      },
+      "spec": {
+        "hostnames": ["dash.example.test"]
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "annotations": {
+          "homelab-console/icon": "plain"
+        },
+        "labels": {
+          "app.kubernetes.io/name": "shared"
+        },
+        "name": "plain",
+        "namespace": "alpha"
+      },
+      "spec": {
+        "hostnames": ["plain.example.test", "plain.example.test", "second.example.test"]
+      }
+    }
+  ]
+}

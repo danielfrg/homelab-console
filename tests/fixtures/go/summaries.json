@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Bare",
+    "sync": "",
+    "health": "",
+    "ready": "0/0",
+    "link": "",
+    "deployed_at": null,
+    "links": []
+  },
+  {
+    "name": "home-assistant",
+    "sync": "Synced",
+    "health": "Healthy",
+    "ready": "2/2",
+    "link": "https://ha.example.net",
+    "deployed_at": "2026-10-21T02:32:31Z",
+    "links": [
+      {
+        "name": "Home Assistant",
+        "url": "https://ha.example.net",
+        "aliases": ["home.example.net"],
+        "description": "Smart home",
+        "group": "Home",
+        "icon": "home-assistant"
+      }
+    ]
+  },
+  {
+    "name": "monitoring",
+    "sync": "Synced",
+    "health": "Progressing",
+    "ready": "1/2",
+    "link": "https://grafana.example.net",
+    "deployed_at": "2026-10-27T08:00:00Z",
+    "links": [
+      {
+        "name": "Grafana",
+        "url": "https://grafana.example.net",
+        "aliases": [],
+        "description": "Smart home",
+        "group": "Home",
+        "icon": "home-assistant"
+      }
+    ]
+  },
+  {
+    "name": "multi",
+    "sync": "Unknown",
+    "health": "Missing",
+    "ready": "1/1",
+    "link": "",
+    "deployed_at": null,
+    "links": []
+  },
+  {
+    "name": "plex",
+    "sync": "OutOfSync",
+    "health": "Healthy",
+    "ready": "1/1",
+    "link": "",
+    "deployed_at": "2026-10-21T02:32:31Z",
+    "links": []
+  },
+  {
+    "name": "sonarr",
+    "sync": "Synced",
+    "health": "Degraded",
+    "ready": "0/1",
+    "link": "",
+    "deployed_at": "2026-10-21T02:32:31Z",
+    "links": []
+  },
+  {
+    "name": "vault",
+    "sync": "Synced",
+    "health": "Healthy",
+    "ready": "1/1",
+    "link": "",
+    "deployed_at": "2026-10-21T02:32:31Z",
+    "links": []
+  }
+]

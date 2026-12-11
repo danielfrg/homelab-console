@@ -1,0 +1,62 @@
+[
+  {
+    "name": "node-01",
+    "role": "",
+    "kubelet_version": "v1.34.3+k3s1",
+    "kernel_version": "6.18.2-arch2-1",
+    "ready": true,
+    "pressure": [],
+    "cpu_percent": 12.5,
+    "memory_percent": 25
+  },
+  {
+    "name": "node-02",
+    "role": "",
+    "kubelet_version": "v1.34.3+k3s1",
+    "kernel_version": "6.18.2-arch2-1",
+    "ready": true,
+    "pressure": [],
+    "cpu_percent": 25,
+    "memory_percent": 50
+  },
+  {
+    "name": "node-03",
+    "role": "control-plane",
+    "kubelet_version": "v1.34.3+k3s1",
+    "kernel_version": "6.18.2-arch2-1",
+    "ready": false,
+    "pressure": ["MemoryPressure", "PIDPressure"],
+    "cpu_percent": 4.1,
+    "memory_percent": 39.4
+  },
+  {
+    "name": "node-04",
+    "role": "control-plane",
+    "kubelet_version": "v1.34.3+k3s1",
+    "kernel_version": "6.18.2-arch2-1",
+    "ready": true,
+    "pressure": [],
+    "cpu_percent": 6.3,
+    "memory_percent": 8.7
+  },
+  {
+    "name": "node-05",
+    "role": "",
+    "kubelet_version": "v1.34.3+k3s1",
+    "kernel_version": "6.18.2-arch2-1",
+    "ready": true,
+    "pressure": [],
+    "cpu_percent": null,
+    "memory_percent": null
+  },
+  {
+    "name": "node-06",
+    "role": "",
+    "kubelet_version": "v1.34.3+k3s1",
+    "kernel_version": "6.18.2-arch2-1",
+    "ready": true,
+    "pressure": [],
+    "cpu_percent": null,
+    "memory_percent": null
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "alpha/-http",
+    "name": "",
+    "url": "https://dash.example.test",
+    "aliases": [],
+    "description": "",
+    "group": "Apps",
+    "icon": ""
+  },
+  {
+    "id": "apps/calendar-http",
+    "name": "Calendar",
+    "url": "https://calendar.example.org",
+    "aliases": [],
+    "description": "",
+    "group": "Apps",
+    "icon": ""
+  },
+  {
+    "id": "zeta/calendar-http",
+    "name": "calendar",
+    "url": "https://calendar2.example.org",
+    "aliases": [],
+    "description": "",
+    "group": "Apps",
+    "icon": ""
+  },
+  {
+    "id": "apps/files-http",
+    "name": "File Browser",
+    "url": "https://files.example.test",
+    "aliases": ["files.other.test"],
+    "description": "Shared files",
+    "group": "Tools",
+    "icon": "mdi-folder"
+  },
+  {
+    "id": "apps/launcher-http",
+    "name": "Launcher",
+    "url": "https://launcher.example.test",
+    "aliases": [],
+    "description": "",
+    "group": "Apps",
+    "icon": ""
+  },
+  {
+    "id": "other/my_multi-word--route-http",
+    "name": "My Multi Word Route",
+    "url": "https://ok.example.test",
+    "aliases": ["1.2.3.4"],
+    "description": "  kept as is  ",
+    "group": "Apps",
+    "icon": ""
+  },
+  {
+    "id": "other/both-http",
+    "name": "New Name",
+    "url": "https://both.example.test",
+    "aliases": [],
+    "description": "",
+    "group": "Apps",
+    "icon": ""
+  },
+  {
+    "id": "alpha/plain",
+    "name": "Plain",
+    "url": "https://plain.example.test",
+    "aliases": ["second.example.test"],
+    "description": "",
+    "group": "Apps",
+    "icon": "plain"
+  }
+]

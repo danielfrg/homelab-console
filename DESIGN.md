@@ -8,7 +8,7 @@ one-off styling for each new control.
 ## Component Rules
 
 The theme (Cadence), the table, the theme toggle and the status badge come from the shared
-design system, copied into `frontend/src/design-system/` by `pnpm sync` in the design-system repo.
+design system, copied into `resources/js/design-system/` by `pnpm sync` in the design-system repo.
 That folder is never edited by hand: change it in design-system and sync.
 
 - Controls come from `@ui-sdk/svelte` (pinned exactly). Follow the ui-sdk skill and docs before
@@ -31,6 +31,8 @@ Start in dark mode and respect explicit light or system preferences. The header 
 the choice under the shared `color-scheme` localStorage key, and the `preferencesScript` Vite
 plugin applies it before first paint. System mode follows the operating system. Keep controls
 labeled and reduced-motion preferences respected. Phone layouts must not widen the page.
+
+Keep mobile fields ≥16px and pinch zoom enabled; see the [shared rules](../design-system/DESIGN.md#mobile-input-focus).
 
 ## Application Patterns
 

@@ -1,0 +1,216 @@
+{
+  "updated_at": "2026-10-28T12:00:00Z",
+  "stale": false,
+  "argo_available": true,
+  "metrics_available": true,
+  "nodes": [
+    {
+      "name": "node-01",
+      "role": "compute",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": true,
+      "pressure": [],
+      "cpu_percent": 12.5,
+      "memory_percent": 25
+    },
+    {
+      "name": "node-02",
+      "role": "compute",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": true,
+      "pressure": [],
+      "cpu_percent": 25,
+      "memory_percent": 50
+    },
+    {
+      "name": "node-03",
+      "role": "control-plane",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": false,
+      "pressure": ["MemoryPressure", "PIDPressure"],
+      "cpu_percent": 4.1,
+      "memory_percent": 39.4
+    },
+    {
+      "name": "node-04",
+      "role": "compute",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": true,
+      "pressure": [],
+      "cpu_percent": 6.3,
+      "memory_percent": 8.7
+    },
+    {
+      "name": "node-05",
+      "role": "",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": true,
+      "pressure": [],
+      "cpu_percent": null,
+      "memory_percent": null
+    },
+    {
+      "name": "node-06",
+      "role": "compute",
+      "kubelet_version": "v1.34.3+k3s1",
+      "kernel_version": "6.18.2-arch2-1",
+      "ready": true,
+      "pressure": [],
+      "cpu_percent": null,
+      "memory_percent": null
+    }
+  ],
+  "app_totals": {
+    "degraded": 1,
+    "healthy": 3,
+    "missing": 1,
+    "out_of_sync": 1,
+    "progressing": 1,
+    "synced": 4,
+    "unknown": 3
+  },
+  "needs_attention": [
+    {
+      "name": "Bare",
+      "sync": "",
+      "health": "",
+      "ready": "0/0",
+      "link": "",
+      "deployed_at": null,
+      "links": []
+    },
+    {
+      "name": "monitoring",
+      "sync": "Synced",
+      "health": "Progressing",
+      "ready": "1/2",
+      "link": "https://grafana.example.net",
+      "deployed_at": "2026-10-27T08:00:00Z",
+      "links": [
+        {
+          "name": "Grafana",
+          "url": "https://grafana.example.net",
+          "aliases": [],
+          "description": "Smart home",
+          "group": "Home",
+          "icon": "home-assistant"
+        }
+      ]
+    },
+    {
+      "name": "multi",
+      "sync": "Unknown",
+      "health": "Missing",
+      "ready": "1/1",
+      "link": "",
+      "deployed_at": null,
+      "links": []
+    },
+    {
+      "name": "plex",
+      "sync": "OutOfSync",
+      "health": "Healthy",
+      "ready": "1/1",
+      "link": "",
+      "deployed_at": "2026-10-21T02:32:31Z",
+      "links": []
+    },
+    {
+      "name": "sonarr",
+      "sync": "Synced",
+      "health": "Degraded",
+      "ready": "0/1",
+      "link": "",
+      "deployed_at": "2026-10-21T02:32:31Z",
+      "links": []
+    }
+  ],
+  "problems": [
+    {
+      "kind": "node",
+      "name": "node-03",
+      "reason": "NotReady"
+    },
+    {
+      "kind": "node",
+      "name": "node-03",
+      "reason": "MemoryPressure"
+    },
+    {
+      "kind": "node",
+      "name": "node-03",
+      "reason": "PIDPressure"
+    },
+    {
+      "kind": "workload",
+      "namespace": "default",
+      "name": "sonarr",
+      "app": "sonarr",
+      "reason": "0/1 ready"
+    },
+    {
+      "kind": "workload",
+      "namespace": "monitoring",
+      "name": "grafana",
+      "app": "monitoring",
+      "reason": "rollout stuck"
+    },
+    {
+      "kind": "pod",
+      "namespace": "default",
+      "name": "failed-job",
+      "reason": "Failed"
+    },
+    {
+      "kind": "pod",
+      "namespace": "default",
+      "name": "not-ready",
+      "reason": "NotReady"
+    },
+    {
+      "kind": "pod",
+      "namespace": "default",
+      "name": "oom-recent",
+      "reason": "OOMKilled"
+    },
+    {
+      "kind": "pod",
+      "namespace": "default",
+      "name": "pending-long",
+      "reason": "Pending"
+    },
+    {
+      "kind": "pod",
+      "namespace": "default",
+      "name": "pulling",
+      "reason": "ImagePullBackOff"
+    },
+    {
+      "kind": "pod",
+      "namespace": "default",
+      "name": "restarted",
+      "reason": "Restarted"
+    },
+    {
+      "kind": "pod",
+      "namespace": "default",
+      "name": "sonarr-abc",
+      "app": "sonarr",
+      "reason": "CrashLoopBackOff"
+    }
+  ],
+  "problem_total": 12,
+  "recent_restarts": [
+    {
+      "app": "monitoring",
+      "namespace": "monitoring",
+      "name": "grafana",
+      "restarted_at": "2026-10-28T09:00:00Z"
+    }
+  ]
+}
