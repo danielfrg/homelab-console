@@ -38,9 +38,7 @@
         "namespace": "apps"
       },
       "spec": {
-        "hostnames": [
-          "calendar.example.org"
-        ]
+        "hostnames": ["calendar.example.org"]
       }
     },
     {
@@ -55,9 +53,7 @@
         "namespace": "apps"
       },
       "spec": {
-        "hostnames": [
-          "launcher.example.test"
-        ]
+        "hostnames": ["launcher.example.test"]
       }
     },
     {
@@ -74,9 +70,7 @@
         "namespace": "apps"
       },
       "spec": {
-        "hostnames": [
-          "hidden.example.test"
-        ]
+        "hostnames": ["hidden.example.test"]
       }
     },
     {
@@ -134,9 +128,7 @@
         "namespace": "other"
       },
       "spec": {
-        "hostnames": [
-          "both.example.test"
-        ]
+        "hostnames": ["both.example.test"]
       }
     },
     {
@@ -177,9 +169,7 @@
         "namespace": "zeta"
       },
       "spec": {
-        "hostnames": [
-          "calendar2.example.org"
-        ]
+        "hostnames": ["calendar2.example.org"]
       }
     },
     {
@@ -194,9 +184,7 @@
         "namespace": "alpha"
       },
       "spec": {
-        "hostnames": [
-          "dash.example.test"
-        ]
+        "hostnames": ["dash.example.test"]
       }
     },
     {
@@ -213,11 +201,7 @@
         "namespace": "alpha"
       },
       "spec": {
-        "hostnames": [
-          "plain.example.test",
-          "plain.example.test",
-          "second.example.test"
-        ]
+        "hostnames": ["plain.example.test", "plain.example.test", "second.example.test"]
       }
     }
   ]

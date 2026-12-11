@@ -56,9 +56,7 @@
           }
         ],
         "summary": {
-          "images": [
-            "ghcr.io/example/home-assistant:1"
-          ]
+          "images": ["ghcr.io/example/home-assistant:1"]
         },
         "sync": {
           "revision": "abc1234def",
@@ -111,9 +109,7 @@
           }
         ],
         "summary": {
-          "images": [
-            "ghcr.io/example/vault:1"
-          ]
+          "images": ["ghcr.io/example/vault:1"]
         },
         "sync": {
           "revision": "abc1234def",
@@ -163,9 +159,7 @@
           }
         ],
         "summary": {
-          "images": [
-            "ghcr.io/example/sonarr:1"
-          ]
+          "images": ["ghcr.io/example/sonarr:1"]
         },
         "sync": {
           "revision": "abc1234def",
@@ -215,9 +209,7 @@
           }
         ],
         "summary": {
-          "images": [
-            "ghcr.io/example/plex:1"
-          ]
+          "images": ["ghcr.io/example/plex:1"]
         },
         "sync": {
           "revision": "abc1234def",
@@ -300,10 +292,7 @@
           }
         ],
         "summary": {
-          "images": [
-            "quay.io/prometheus/prometheus:v3",
-            "grafana/grafana:12"
-          ]
+          "images": ["quay.io/prometheus/prometheus:v3", "grafana/grafana:12"]
         },
         "sync": {
           "revision": "abc1234def",
@@ -543,10 +532,7 @@
             {
               "key": "app.kubernetes.io/name",
               "operator": "In",
-              "values": [
-                "grafana",
-                "grafana-canary"
-              ]
+              "values": ["grafana", "grafana-canary"]
             },
             {
               "key": "skip",
@@ -2725,9 +2711,7 @@
       "id": "default/home-assistant-http",
       "name": "Home Assistant",
       "url": "https://ha.example.net",
-      "aliases": [
-        "home.example.net"
-      ],
+      "aliases": ["home.example.net"],
       "description": "Smart home",
       "group": "Home",
       "icon": "home-assistant"

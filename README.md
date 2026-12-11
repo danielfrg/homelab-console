@@ -43,14 +43,15 @@ Published images support Linux AMD64 and ARM64. `latest` tracks `main`.
 
 ### Standalone
 
-Build a single executable with `just build` (see [Development](#development)),
-then run:
+Build the frontend assets and the binary with `just build` (see
+[Development](#development)), then run it from the project directory:
 
 ```zsh
-./homelab-console
+cp .env.example .env
+./target/release/homelab-console
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). Kubernetes access uses
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Kubernetes access uses
 the current kubeconfig context; `KUBECONFIG` can select another configuration.
 
 ## Usage
@@ -125,13 +126,15 @@ restart annotation and events; never grant this service access to Secrets.
 
 | Variable                             | Default                                      |
 | ------------------------------------ | -------------------------------------------- |
-| `HOMELAB_CONSOLE_ADDR`              | `127.0.0.1:8080`                             |
-| `HOMELAB_CONSOLE_MCP_ALLOWED_HOSTS` | unset (MCP allows localhost only)            |
-| `HOMELAB_CONSOLE_API_TARGET`        | `http://127.0.0.1:8080` (frontend dev proxy) |
-| `HOMELAB_CONSOLE_FRONTEND_PORT`     | `5173` (frontend dev server)                 |
+| `SERVER_HOST`, `SERVER_PORT`        | `127.0.0.1`, `8000` (the image listens on `0.0.0.0:8080`) |
+| `HOMELAB_CONSOLE_MCP_ALLOWED_HOSTS` | unset (MCP, logs and restart allow localhost only) |
 | `HOMELAB_CONSOLE_RESTART_ENABLED`    | `true`; only `false` turns restart off       |
 | `HOMELAB_CONSOLE_NODE_ROLE_LABEL`   | `homelab.example.net/role` (node label read for a node's role) |
 | `KUBECONFIG`                         | standard kubeconfig loading                  |
+| `HOMELAB_CONSOLE_KUBECONFIG`        | unset; one kubeconfig file to use instead    |
+| `APP_KEY`                            | unset; optional, the cookies are then encrypted with a key made at startup |
+
+`.env.example` lists the rest of the framework's settings.
 
 Liveness is `/healthz`; readiness is `/readyz`. Both check the running HTTP
 service independently of Kubernetes availability, keeping stale links usable
@@ -139,38 +142,31 @@ during cluster API outages.
 
 ## Development
 
-Requires Go 1.27, Node 26, pnpm 10, and just.
+Requires Rust, Node, pnpm 10, and just.
 
 The API needs a working Kubernetes context. With your own admin kubeconfig,
 restarts from the local UI or MCP endpoint are real; set
 `HOMELAB_CONSOLE_RESTART_ENABLED=false` in `.env` to browse safely.
-If your credentials are outside the default kubeconfig, or another project
-uses the default ports, create a root `.env` file (ignored by Git) that `just`
-loads for both commands:
+Copy `.env.example` to `.env` (ignored by Git). If your credentials are outside
+the default kubeconfig, or another project uses the default port, set them there:
 
 ```dotenv
 KUBECONFIG=/path/to/kubeconfig
-HOMELAB_CONSOLE_ADDR=127.0.0.1:8081
-HOMELAB_CONSOLE_API_TARGET=http://127.0.0.1:8081
-HOMELAB_CONSOLE_FRONTEND_PORT=5174
+SERVER_PORT=8081
 ```
 
-Start the API and Frontend in two terminals:
+Start the app server and the Vite dev server together:
 
 ```shell
-# Terminal 1:
 just install
-just api
-
-# Terminal 2:
-just frontend
+just dev
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173) (or the port from your
-`.env`). Vite proxies API requests to the Go server. Run `just check` before
-sending changes. See `AGENTS.md` for project structure and conventions.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) (or the port from your
+`.env`). Run `just check` before sending changes. See `AGENTS.md` for project
+structure and conventions.
 
-The theme and shared components in `frontend/src/design-system/` are synced from a
+The theme and shared components in `resources/js/design-system/` are synced from a
 shared design system and are not edited by hand.
 
 ## Build
@@ -179,9 +175,10 @@ shared design system and are not edited by hand.
 just build
 ```
 
-The executable embeds the built frontend and needs no Node runtime. Build and
-smoke-test a local container with:
+This builds the frontend assets into `public/build` and the release binary,
+`target/release/homelab-console`, which serves them and needs no Node runtime.
+Build and smoke-test a local container with:
 
 ```zsh
-just image-check
+just smoke
 ```

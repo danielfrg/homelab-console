@@ -18,9 +18,7 @@
       "restarted_at": null,
       "restartable": false,
       "not_restartable_reason": "not part of an Argo CD app",
-      "pods": [
-        "frigate-abc"
-      ]
+      "pods": ["frigate-abc"]
     },
     {
       "app": "",
@@ -35,9 +33,7 @@
       "restarted_at": null,
       "restartable": false,
       "not_restartable_reason": "not part of an Argo CD app",
-      "pods": [
-        "home-assistant-abc"
-      ]
+      "pods": ["home-assistant-abc"]
     },
     {
       "app": "",
@@ -52,9 +48,7 @@
       "restarted_at": null,
       "restartable": false,
       "not_restartable_reason": "not part of an Argo CD app",
-      "pods": [
-        "plex-abc"
-      ]
+      "pods": ["plex-abc"]
     },
     {
       "app": "",
@@ -84,9 +78,7 @@
       "restarted_at": null,
       "restartable": false,
       "not_restartable_reason": "not part of an Argo CD app",
-      "pods": [
-        "sonarr-abc"
-      ]
+      "pods": ["sonarr-abc"]
     },
     {
       "app": "",
@@ -101,9 +93,7 @@
       "restarted_at": null,
       "restartable": false,
       "not_restartable_reason": "not part of an Argo CD app",
-      "pods": [
-        "x-1"
-      ]
+      "pods": ["x-1"]
     },
     {
       "app": "",
@@ -118,9 +108,7 @@
       "restarted_at": null,
       "restartable": false,
       "not_restartable_reason": "not part of an Argo CD app",
-      "pods": [
-        "coredns-abc"
-      ]
+      "pods": ["coredns-abc"]
     },
     {
       "app": "",
@@ -135,10 +123,7 @@
       "restarted_at": "2026-10-28T09:00:00Z",
       "restartable": false,
       "not_restartable_reason": "not part of an Argo CD app",
-      "pods": [
-        "grafana-1a2b-xyz",
-        "grafana-6d4f-abc"
-      ]
+      "pods": ["grafana-1a2b-xyz", "grafana-6d4f-abc"]
     },
     {
       "app": "",
@@ -153,10 +138,7 @@
       "restarted_at": "2026-10-27T06:00:00Z",
       "restartable": false,
       "not_restartable_reason": "not part of an Argo CD app",
-      "pods": [
-        "prometheus-0",
-        "prometheus-1"
-      ]
+      "pods": ["prometheus-0", "prometheus-1"]
     },
     {
       "app": "",
@@ -186,9 +168,7 @@
       "restarted_at": null,
       "restartable": false,
       "not_restartable_reason": "not part of an Argo CD app",
-      "pods": [
-        "vault-0"
-      ]
+      "pods": ["vault-0"]
     }
   ],
   "pods": [
@@ -202,14 +182,8 @@
       "ready": false,
       "restarts": 0,
       "started_at": null,
-      "images": [
-        "img:a",
-        "img:b"
-      ],
-      "containers": [
-        "a",
-        "b"
-      ]
+      "images": ["img:a", "img:b"],
+      "containers": ["a", "b"]
     },
     {
       "namespace": "default",
@@ -222,12 +196,8 @@
       "ready": false,
       "restarts": 0,
       "started_at": "2026-10-28T10:00:00Z",
-      "images": [
-        "ghcr.io/example/nothing:1"
-      ],
-      "containers": [
-        "nothing"
-      ]
+      "images": ["ghcr.io/example/nothing:1"],
+      "containers": ["nothing"]
     },
     {
       "namespace": "default",
@@ -239,12 +209,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/frigate:1"
-      ],
-      "containers": [
-        "frigate"
-      ]
+      "images": ["ghcr.io/example/frigate:1"],
+      "containers": ["frigate"]
     },
     {
       "namespace": "default",
@@ -256,12 +222,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/home-assistant:1"
-      ],
-      "containers": [
-        "home-assistant"
-      ]
+      "images": ["ghcr.io/example/home-assistant:1"],
+      "containers": ["home-assistant"]
     },
     {
       "namespace": "default",
@@ -274,12 +236,8 @@
       "ready": false,
       "restarts": 0,
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/nothing:1"
-      ],
-      "containers": [
-        "nothing"
-      ]
+      "images": ["ghcr.io/example/nothing:1"],
+      "containers": ["nothing"]
     },
     {
       "namespace": "default",
@@ -291,12 +249,8 @@
       "ready": false,
       "restarts": 0,
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/nothing:1"
-      ],
-      "containers": [
-        "nothing"
-      ]
+      "images": ["ghcr.io/example/nothing:1"],
+      "containers": ["nothing"]
     },
     {
       "namespace": "default",
@@ -313,12 +267,8 @@
         "finished_at": "2026-10-27T06:00:00Z"
       },
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/nothing:1"
-      ],
-      "containers": [
-        "nothing"
-      ]
+      "images": ["ghcr.io/example/nothing:1"],
+      "containers": ["nothing"]
     },
     {
       "namespace": "default",
@@ -336,12 +286,8 @@
         "finished_at": "2026-10-28T10:00:00Z"
       },
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/nothing:1"
-      ],
-      "containers": [
-        "nothing"
-      ]
+      "images": ["ghcr.io/example/nothing:1"],
+      "containers": ["nothing"]
     },
     {
       "namespace": "default",
@@ -353,12 +299,8 @@
       "ready": false,
       "restarts": 0,
       "started_at": null,
-      "images": [
-        "ghcr.io/example/nothing:1"
-      ],
-      "containers": [
-        "nothing"
-      ]
+      "images": ["ghcr.io/example/nothing:1"],
+      "containers": ["nothing"]
     },
     {
       "namespace": "default",
@@ -371,12 +313,8 @@
       "ready": false,
       "restarts": 0,
       "started_at": null,
-      "images": [
-        "ghcr.io/example/nothing:1"
-      ],
-      "containers": [
-        "nothing"
-      ]
+      "images": ["ghcr.io/example/nothing:1"],
+      "containers": ["nothing"]
     },
     {
       "namespace": "default",
@@ -388,12 +326,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/plex:1"
-      ],
-      "containers": [
-        "plex"
-      ]
+      "images": ["ghcr.io/example/plex:1"],
+      "containers": ["plex"]
     },
     {
       "namespace": "default",
@@ -407,12 +341,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-28T11:59:00Z",
-      "images": [
-        "ghcr.io/example/nothing:1"
-      ],
-      "containers": [
-        "nothing"
-      ]
+      "images": ["ghcr.io/example/nothing:1"],
+      "containers": ["nothing"]
     },
     {
       "namespace": "default",
@@ -431,14 +361,8 @@
         "finished_at": "2026-10-28T11:00:00Z"
       },
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/nothing:1",
-        "ghcr.io/example/sidecar:2"
-      ],
-      "containers": [
-        "nothing",
-        "sidecar"
-      ]
+      "images": ["ghcr.io/example/nothing:1", "ghcr.io/example/sidecar:2"],
+      "containers": ["nothing", "sidecar"]
     },
     {
       "namespace": "default",
@@ -457,12 +381,8 @@
         "finished_at": "2026-10-28T11:59:00Z"
       },
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/sonarr:1"
-      ],
-      "containers": [
-        "sonarr"
-      ]
+      "images": ["ghcr.io/example/sonarr:1"],
+      "containers": ["sonarr"]
     },
     {
       "namespace": "default",
@@ -474,12 +394,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-28T11:40:00Z",
-      "images": [
-        "ghcr.io/example/x:1"
-      ],
-      "containers": [
-        "x"
-      ]
+      "images": ["ghcr.io/example/x:1"],
+      "containers": ["x"]
     },
     {
       "namespace": "kube-system",
@@ -491,12 +407,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/coredns:1"
-      ],
-      "containers": [
-        "coredns"
-      ]
+      "images": ["ghcr.io/example/coredns:1"],
+      "containers": ["coredns"]
     },
     {
       "namespace": "kube-system",
@@ -508,12 +420,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/coredns:1"
-      ],
-      "containers": [
-        "coredns"
-      ]
+      "images": ["ghcr.io/example/coredns:1"],
+      "containers": ["coredns"]
     },
     {
       "namespace": "monitoring",
@@ -525,12 +433,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-28T10:30:00Z",
-      "images": [
-        "ghcr.io/example/grafana:1"
-      ],
-      "containers": [
-        "grafana"
-      ]
+      "images": ["ghcr.io/example/grafana:1"],
+      "containers": ["grafana"]
     },
     {
       "namespace": "monitoring",
@@ -542,12 +446,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-28T11:00:00Z",
-      "images": [
-        "ghcr.io/example/grafana:1"
-      ],
-      "containers": [
-        "grafana"
-      ]
+      "images": ["ghcr.io/example/grafana:1"],
+      "containers": ["grafana"]
     },
     {
       "namespace": "monitoring",
@@ -559,12 +459,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-28T11:00:00Z",
-      "images": [
-        "ghcr.io/example/grafana:1"
-      ],
-      "containers": [
-        "grafana"
-      ]
+      "images": ["ghcr.io/example/grafana:1"],
+      "containers": ["grafana"]
     },
     {
       "namespace": "monitoring",
@@ -576,12 +472,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/prometheus:1"
-      ],
-      "containers": [
-        "prometheus"
-      ]
+      "images": ["ghcr.io/example/prometheus:1"],
+      "containers": ["prometheus"]
     },
     {
       "namespace": "monitoring",
@@ -593,12 +485,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-28T11:50:00Z",
-      "images": [
-        "ghcr.io/example/other-label:1"
-      ],
-      "containers": [
-        "other-label"
-      ]
+      "images": ["ghcr.io/example/other-label:1"],
+      "containers": ["other-label"]
     },
     {
       "namespace": "vault",
@@ -610,12 +498,8 @@
       "ready": true,
       "restarts": 0,
       "started_at": "2026-10-26T12:00:00Z",
-      "images": [
-        "ghcr.io/example/vault:1"
-      ],
-      "containers": [
-        "vault"
-      ]
+      "images": ["ghcr.io/example/vault:1"],
+      "containers": ["vault"]
     }
   ],
   "nodes": [
@@ -645,10 +529,7 @@
       "kubelet_version": "v1.34.3+k3s1",
       "kernel_version": "6.18.2-arch2-1",
       "ready": false,
-      "pressure": [
-        "MemoryPressure",
-        "PIDPressure"
-      ],
+      "pressure": ["MemoryPressure", "PIDPressure"],
       "cpu_percent": null,
       "memory_percent": null
     },

@@ -30,10 +30,7 @@
       "kubelet_version": "v1.34.3+k3s1",
       "kernel_version": "6.18.2-arch2-1",
       "ready": false,
-      "pressure": [
-        "MemoryPressure",
-        "PIDPressure"
-      ],
+      "pressure": ["MemoryPressure", "PIDPressure"],
       "cpu_percent": 4.1,
       "memory_percent": 39.4
     },

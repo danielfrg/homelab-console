@@ -19,9 +19,7 @@
       {
         "name": "Home Assistant",
         "url": "https://ha.example.net",
-        "aliases": [
-          "home.example.net"
-        ],
+        "aliases": ["home.example.net"],
         "description": "Smart home",
         "group": "Home",
         "icon": "home-assistant"

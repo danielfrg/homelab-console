@@ -30,9 +30,7 @@
     "id": "apps/files-http",
     "name": "File Browser",
     "url": "https://files.example.test",
-    "aliases": [
-      "files.other.test"
-    ],
+    "aliases": ["files.other.test"],
     "description": "Shared files",
     "group": "Tools",
     "icon": "mdi-folder"
@@ -50,9 +48,7 @@
     "id": "other/my_multi-word--route-http",
     "name": "My Multi Word Route",
     "url": "https://ok.example.test",
-    "aliases": [
-      "1.2.3.4"
-    ],
+    "aliases": ["1.2.3.4"],
     "description": "  kept as is  ",
     "group": "Apps",
     "icon": ""
@@ -70,9 +66,7 @@
     "id": "alpha/plain",
     "name": "Plain",
     "url": "https://plain.example.test",
-    "aliases": [
-      "second.example.test"
-    ],
+    "aliases": ["second.example.test"],
     "description": "",
     "group": "Apps",
     "icon": "plain"

@@ -127,7 +127,7 @@ pub fn build(raw: &Raw, now: Timestamp, role_label: &str) -> Snapshot {
         });
     }
     // Newest first; events of the same moment keep the order they were read in.
-    snapshot.events.sort_by(|a, b| b.last_seen.cmp(&a.last_seen));
+    snapshot.events.sort_by_key(|event| std::cmp::Reverse(event.last_seen));
 
     snapshot
 }

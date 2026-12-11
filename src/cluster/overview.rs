@@ -167,7 +167,7 @@ impl Snapshot {
         }
         overview
             .recent_restarts
-            .sort_by(|a, b| b.restarted_at.cmp(&a.restarted_at));
+            .sort_by_key(|restart| std::cmp::Reverse(restart.restarted_at));
         overview.problem_total = problems.len();
         problems.truncate(MAX_PROBLEMS);
         overview.problems = problems;

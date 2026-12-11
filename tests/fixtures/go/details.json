@@ -36,26 +36,19 @@
       "operation_finished_at": "2026-10-21T02:32:31Z",
       "revision": "abc1234def",
       "deployed_at": "2026-10-21T02:32:31Z",
-      "images": [
-        "ghcr.io/example/home-assistant:1"
-      ],
+      "images": ["ghcr.io/example/home-assistant:1"],
       "source": "https://git.example.com/cluster.git manifests/home-assistant",
       "links": [
         {
           "name": "Home Assistant",
           "url": "https://ha.example.net",
-          "aliases": [
-            "home.example.net"
-          ],
+          "aliases": ["home.example.net"],
           "description": "Smart home",
           "group": "Home",
           "icon": "home-assistant"
         }
       ],
-      "workloads": [
-        "default/frigate",
-        "default/home-assistant"
-      ]
+      "workloads": ["default/frigate", "default/home-assistant"]
     },
     "matched_workload": "frigate",
     "workloads": [
@@ -82,12 +75,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-26T12:00:00Z",
-            "images": [
-              "ghcr.io/example/frigate:1"
-            ],
-            "containers": [
-              "frigate"
-            ]
+            "images": ["ghcr.io/example/frigate:1"],
+            "containers": ["frigate"]
           }
         ]
       },
@@ -114,12 +103,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-26T12:00:00Z",
-            "images": [
-              "ghcr.io/example/home-assistant:1"
-            ],
-            "containers": [
-              "home-assistant"
-            ]
+            "images": ["ghcr.io/example/home-assistant:1"],
+            "containers": ["home-assistant"]
           }
         ]
       }
@@ -140,10 +125,7 @@
       "operation_finished_at": null,
       "revision": "abc1234def",
       "deployed_at": "2026-10-27T08:00:00Z",
-      "images": [
-        "quay.io/prometheus/prometheus:v3",
-        "grafana/grafana:12"
-      ],
+      "images": ["quay.io/prometheus/prometheus:v3", "grafana/grafana:12"],
       "source": "chart kube-prometheus-stack@61.2.0",
       "links": [
         {
@@ -155,10 +137,7 @@
           "icon": "home-assistant"
         }
       ],
-      "workloads": [
-        "monitoring/grafana",
-        "monitoring/prometheus"
-      ]
+      "workloads": ["monitoring/grafana", "monitoring/prometheus"]
     },
     "matched_workload": "grafana",
     "workloads": [
@@ -185,12 +164,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-28T10:30:00Z",
-            "images": [
-              "ghcr.io/example/grafana:1"
-            ],
-            "containers": [
-              "grafana"
-            ]
+            "images": ["ghcr.io/example/grafana:1"],
+            "containers": ["grafana"]
           },
           {
             "namespace": "monitoring",
@@ -202,12 +177,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-28T11:00:00Z",
-            "images": [
-              "ghcr.io/example/grafana:1"
-            ],
-            "containers": [
-              "grafana"
-            ]
+            "images": ["ghcr.io/example/grafana:1"],
+            "containers": ["grafana"]
           }
         ]
       },
@@ -234,12 +205,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-26T12:00:00Z",
-            "images": [
-              "ghcr.io/example/prometheus:1"
-            ],
-            "containers": [
-              "prometheus"
-            ]
+            "images": ["ghcr.io/example/prometheus:1"],
+            "containers": ["prometheus"]
           },
           {
             "namespace": "monitoring",
@@ -251,12 +218,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-28T11:50:00Z",
-            "images": [
-              "ghcr.io/example/other-label:1"
-            ],
-            "containers": [
-              "other-label"
-            ]
+            "images": ["ghcr.io/example/other-label:1"],
+            "containers": ["other-label"]
           }
         ]
       }
@@ -302,26 +265,19 @@
       "operation_finished_at": "2026-10-21T02:32:31Z",
       "revision": "abc1234def",
       "deployed_at": "2026-10-21T02:32:31Z",
-      "images": [
-        "ghcr.io/example/home-assistant:1"
-      ],
+      "images": ["ghcr.io/example/home-assistant:1"],
       "source": "https://git.example.com/cluster.git manifests/home-assistant",
       "links": [
         {
           "name": "Home Assistant",
           "url": "https://ha.example.net",
-          "aliases": [
-            "home.example.net"
-          ],
+          "aliases": ["home.example.net"],
           "description": "Smart home",
           "group": "Home",
           "icon": "home-assistant"
         }
       ],
-      "workloads": [
-        "default/frigate",
-        "default/home-assistant"
-      ]
+      "workloads": ["default/frigate", "default/home-assistant"]
     },
     "matched_workload": "",
     "workloads": [
@@ -348,12 +304,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-26T12:00:00Z",
-            "images": [
-              "ghcr.io/example/frigate:1"
-            ],
-            "containers": [
-              "frigate"
-            ]
+            "images": ["ghcr.io/example/frigate:1"],
+            "containers": ["frigate"]
           }
         ]
       },
@@ -380,12 +332,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-26T12:00:00Z",
-            "images": [
-              "ghcr.io/example/home-assistant:1"
-            ],
-            "containers": [
-              "home-assistant"
-            ]
+            "images": ["ghcr.io/example/home-assistant:1"],
+            "containers": ["home-assistant"]
           }
         ]
       }
@@ -406,10 +354,7 @@
       "operation_finished_at": null,
       "revision": "abc1234def",
       "deployed_at": "2026-10-27T08:00:00Z",
-      "images": [
-        "quay.io/prometheus/prometheus:v3",
-        "grafana/grafana:12"
-      ],
+      "images": ["quay.io/prometheus/prometheus:v3", "grafana/grafana:12"],
       "source": "chart kube-prometheus-stack@61.2.0",
       "links": [
         {
@@ -421,10 +366,7 @@
           "icon": "home-assistant"
         }
       ],
-      "workloads": [
-        "monitoring/grafana",
-        "monitoring/prometheus"
-      ]
+      "workloads": ["monitoring/grafana", "monitoring/prometheus"]
     },
     "matched_workload": "",
     "workloads": [
@@ -451,12 +393,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-28T10:30:00Z",
-            "images": [
-              "ghcr.io/example/grafana:1"
-            ],
-            "containers": [
-              "grafana"
-            ]
+            "images": ["ghcr.io/example/grafana:1"],
+            "containers": ["grafana"]
           },
           {
             "namespace": "monitoring",
@@ -468,12 +406,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-28T11:00:00Z",
-            "images": [
-              "ghcr.io/example/grafana:1"
-            ],
-            "containers": [
-              "grafana"
-            ]
+            "images": ["ghcr.io/example/grafana:1"],
+            "containers": ["grafana"]
           }
         ]
       },
@@ -500,12 +434,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-26T12:00:00Z",
-            "images": [
-              "ghcr.io/example/prometheus:1"
-            ],
-            "containers": [
-              "prometheus"
-            ]
+            "images": ["ghcr.io/example/prometheus:1"],
+            "containers": ["prometheus"]
           },
           {
             "namespace": "monitoring",
@@ -517,12 +447,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-28T11:50:00Z",
-            "images": [
-              "ghcr.io/example/other-label:1"
-            ],
-            "containers": [
-              "other-label"
-            ]
+            "images": ["ghcr.io/example/other-label:1"],
+            "containers": ["other-label"]
           }
         ]
       }
@@ -571,9 +497,7 @@
       "images": [],
       "source": "https://git.example.com/apps.git apps/multi",
       "links": [],
-      "workloads": [
-        "default/x"
-      ]
+      "workloads": ["default/x"]
     },
     "matched_workload": "",
     "workloads": [
@@ -600,12 +524,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-28T11:40:00Z",
-            "images": [
-              "ghcr.io/example/x:1"
-            ],
-            "containers": [
-              "x"
-            ]
+            "images": ["ghcr.io/example/x:1"],
+            "containers": ["x"]
           }
         ]
       }
@@ -626,14 +546,10 @@
       "operation_finished_at": "2026-10-21T02:32:31Z",
       "revision": "abc1234def",
       "deployed_at": "2026-10-21T02:32:31Z",
-      "images": [
-        "ghcr.io/example/plex:1"
-      ],
+      "images": ["ghcr.io/example/plex:1"],
       "source": "https://git.example.com/cluster.git manifests/plex",
       "links": [],
-      "workloads": [
-        "default/plex"
-      ]
+      "workloads": ["default/plex"]
     },
     "matched_workload": "",
     "workloads": [
@@ -661,12 +577,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-26T12:00:00Z",
-            "images": [
-              "ghcr.io/example/plex:1"
-            ],
-            "containers": [
-              "plex"
-            ]
+            "images": ["ghcr.io/example/plex:1"],
+            "containers": ["plex"]
           }
         ]
       }
@@ -687,14 +599,10 @@
       "operation_finished_at": "2026-10-21T02:32:31Z",
       "revision": "abc1234def",
       "deployed_at": "2026-10-21T02:32:31Z",
-      "images": [
-        "ghcr.io/example/sonarr:1"
-      ],
+      "images": ["ghcr.io/example/sonarr:1"],
       "source": "https://git.example.com/cluster.git manifests/sonarr",
       "links": [],
-      "workloads": [
-        "default/sonarr"
-      ]
+      "workloads": ["default/sonarr"]
     },
     "matched_workload": "",
     "workloads": [
@@ -728,12 +636,8 @@
               "finished_at": "2026-10-28T11:59:00Z"
             },
             "started_at": "2026-10-26T12:00:00Z",
-            "images": [
-              "ghcr.io/example/sonarr:1"
-            ],
-            "containers": [
-              "sonarr"
-            ]
+            "images": ["ghcr.io/example/sonarr:1"],
+            "containers": ["sonarr"]
           }
         ]
       }
@@ -915,14 +819,10 @@
       "operation_finished_at": "2026-10-21T02:32:31Z",
       "revision": "abc1234def",
       "deployed_at": "2026-10-21T02:32:31Z",
-      "images": [
-        "ghcr.io/example/vault:1"
-      ],
+      "images": ["ghcr.io/example/vault:1"],
       "source": "https://git.example.com/cluster.git manifests/vault",
       "links": [],
-      "workloads": [
-        "vault/vault"
-      ]
+      "workloads": ["vault/vault"]
     },
     "matched_workload": "",
     "workloads": [
@@ -950,12 +850,8 @@
             "ready": true,
             "restarts": 0,
             "started_at": "2026-10-26T12:00:00Z",
-            "images": [
-              "ghcr.io/example/vault:1"
-            ],
-            "containers": [
-              "vault"
-            ]
+            "images": ["ghcr.io/example/vault:1"],
+            "containers": ["vault"]
           }
         ]
       }
