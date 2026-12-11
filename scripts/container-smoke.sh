@@ -126,6 +126,11 @@ docker run -d --name "$api_name" --network "$network_name" --ip "$api_address" \
   python:3.14-alpine python /fake-kube-api.py /fixtures /smoke/api.crt /smoke/api.key smoke-token /smoke/requests.log 6443 >/dev/null
 start_server --network "$network_name" -v "$account:/var/run/secrets/kubernetes.io/serviceaccount:ro" \
   -e "KUBERNETES_SERVICE_HOST=$api_address" -e KUBERNETES_SERVICE_PORT=6443
+# The API server may still be starting: the console says unavailable until it answers.
+for _ in {1..150}; do
+  if [[ $(status "$base/api/overview") == 200 ]]; then break; fi
+  sleep .2
+done
 
 curl --fail --silent "$base/api/overview" | python3 -c '
 import json,sys
